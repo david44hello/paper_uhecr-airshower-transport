@@ -1,0 +1,43 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Theorem 2.1, additive-shift invariance of the mixture variance	130-140	AirShower.thm_2_1	PROVED	Any finite species set (paper: 56); w a probability vector; any common shift.
+Theorem 2.3(1), Hessian -2 mu mu^T negative semidefinite of rank <= 1	149	AirShower.thm_2_3_1_hessian	PROVED	Exact second-order identity along every direction, (-H) positive semidefinite, rank H <= 1, d^T H d = -2 (d.mu)^2.
+Theorem 2.3(1), V concave on the simplex	149,173	AirShower.thm_2_3_1_concave	PROVED	ConcaveOn on the probability simplex.
+Theorem 2.3(1), slice minimum attained at a single heavy species, eq. (2.2)	149-153,173	AirShower.thm_2_3_1_extreme	PROVED	For every proton fraction in [0,1] (paper: [0,1)); least value over the slice = min over heavy h of v_h, attained at the proton/h mixture.
+Theorem 2.3(2), pure proton feasible when V_obs >= sigma_1^2	156	AirShower.thm_2_3_2_pure	PROVED	w_p^max = 1 as IsGreatest of the feasible proton fractions.
+Theorem 2.3(2), empty feasible set when V_obs < min sigma^2	157	AirShower.thm_2_3_2_empty	PROVED	No composition is feasible.
+Theorem 2.3(2), feasible interval [0, w*] with endpoint (2.3) in [0,1)	158-161,174	AirShower.thm_2_3_2_interval	PROVED	For each heavy h with sigma_h^2 <= V_obs < sigma_p^2.
+Theorem 2.3(2), continuity of w* at zero mean gap and linear limit	158,174	AirShower.thm_2_3_2_continuous	PROVED	sigma_h^2 < sigma_p^2.
+Theorem 2.3(2), multi-model ceiling = max over feasible (m,h) of w*	162	AirShower.thm_2_3_2_max	PROVED	Every model has V_obs < sigma_{m,p}^2 and some pair (m,h) is feasible; the maximum is attained.
+Theorem 2.3(3a), width stretch: largest ceiling and smallest T_var^2 at eps = -delta	166,175,181	AirShower.thm_2_3_3a	PROVED	Feasible proton fractions antitone in eps on (-1,inf); T^2 with any positive semidefinite weight (paper: Sigma^-1) and nonnegative proton widths.
+Theorem 2.3(3b), mass-width family non-increasing in beta; v_h smallest and ceiling largest at beta_max	167,176	AirShower.thm_2_3_3b	PROVED	Masses in [1,56]; 0 <= sigma_Fe <= sigma_p; 0 < beta <= beta_max.
+Theorem 2.4(1), Tier-2 floor V(w) >= w_p sigma_p^2 + (1-w_p) sigma_min^2	197,216	AirShower.thm_2_4_1_floor	PROVED	Arbitrary means; widths >= 0.
+Theorem 2.4(1), Tier-2 ceiling (2.7)	197-200,216	AirShower.thm_2_4_1_ceiling	PROVED	sigma_min^2 < sigma_p^2; every feasible fraction for any means.
+Theorem 2.4(1), equal widths: every w_p feasible	201	AirShower.thm_2_4_1_equal	PROVED	Feasible for some mean vector, i.e. the supremum over mu that defines w_p^max(forall mu); not for every fixed mean vector.
+Theorem 2.4(1), empty case	201	AirShower.thm_2_4_1_empty	PROVED	For every mean vector.
+Theorem 2.4(1), narrow proton: pure proton feasible	201	AirShower.thm_2_4_1_proton	PROVED	For every mean vector.
+Theorem 2.4(2), Tier-3 floor (2.8)	202-207,217	AirShower.thm_2_4_2_floor	PROVED	X_1 has the exponential law of mean lambda; |Corr| <= rho written as |Cov| <= rho lambda s.
+Theorem 2.4(2), exactness of the infimum (2.8) and its minimizer	204-207,217	AirShower.thm_2_4_2_exact	PROVED	Least value over scalar moment pairs s >= s_min and |c| <= rho lambda s; attained at s* = max(s_min, rho lambda).
+Theorem 2.4(2), s_min = 0 case and the Dirac cascade	208	AirShower.thm_2_4_2_zero	PROVED	V_floor = (1-rho^2) lambda^2 at s = rho lambda; Var(dX) = 0 gives Cov = 0, Var = lambda^2.
+Theorem 2.4(2), cross-section bound for a pure-proton universe	208	AirShower.thm_2_4_2_cross	PROVED	lambda = m_air / sigma_p-air; 0 <= rho < 1.
+Theorem 2.4(2), conditional proton ceiling (2.9)	208-211	AirShower.thm_2_4_2_ceiling	PROVED	Proton variance >= V_floor; heavy widths only >= 0.
+Theorem 2.5(1), w -> w~ bijection of the simplex fixing pure vertices; p_obs = P w~	225,239	AirShower.thm_2_5_1	PROVED	Positive efficiencies Z; any number of species and bins.
+Theorem 2.5(2), deviance (2.10) convex; one optimal value; unique minimizer under full column rank	226-230,239	AirShower.thm_2_5_2	PROVED	Convex on the simplex points where every occupied bin has positive probability (the deviance is +infinity elsewhere); every local minimum there is global; under full column rank, at most one minimizer there; counts >= 0, N > 0.
+Theorem 2.5(2), the optimum exists when every occupied bin has positive probability	226-230,239	AirShower.thm_2_5_2_exists	PROVED	Nonempty species set and positive probability for every species in each occupied bin; then the deviance is finite on the whole simplex and attains its minimum.
+Theorem 2.6, mean-only twins	244-250	AirShower.thm_2_6	PROVED	Zero mean discrepancy after the shift for any two compositions with different means; separated in V whenever their variances differ.
+Theorem 2.6, distinct pure species separated when sigma is strictly monotone	245	AirShower.thm_2_6_pure	PROVED	sigma >= 0, strictly monotone in the species order.
+Theorem 2.7(1), fixed-slope invariance of covariance, r_P, r_S, r_G	257,268	AirShower.thm_2_7_1_fixed	PROVED	Sample moments with 1/n; Spearman on mid-ranks; Gideon-Hollister written on ranks (the 1987 coefficient for untied data); the rank vectors themselves are unchanged.
+Theorem 2.7(1), sample-OLS invariance under affine depth shifts and power-law signal rescaling	257,268	AirShower.thm_2_7_1_ols	PROVED	Both residual vectors unchanged, hence all four statistics.
+Theorem 2.7(2), law of total covariance (2.12)	258-261,268	AirShower.thm_2_7_2_total	PROVED	Mixture of species laws of (X*, ln S*) with finite second moments.
+Theorem 2.7(2), between-species term < 0 iff Var_w(ln A) > 0	262,268	AirShower.thm_2_7_2_sign	PROVED	Species means strictly decreasing (X*) and strictly increasing (ln S*) in ln A.
+Theorem 2.7(2), negative covariance (equivalently r_P < 0) certifies mixed composition	262	AirShower.thm_2_7_2_certify	PROVED	Given nonnegative within-species covariance.
+Theorem 2.7(3), energy-noise covariance identity and its sign	263,268	AirShower.thm_2_7_3	PROVED	E_rec = E_true e^delta, delta independent of the true detrended pair; the strict sign is proved for D_E > 0, B > 0 and Var(delta) > 0.
+Theorem 2.9(1), nonnegative linear transport operators	286	AirShower.thm_2_9_1	PROVED	Entrywise nonnegative matrices and functionals.
+Theorem 2.9(2), F(tau) a compact convex polytope; Farkas certificate	287-294,300	AirShower.thm_2_9_2	PROVED	Positive post-evolution luminosity coefficients; H-description by the stacked system.
+Theorem 2.9(2), tau_min computed by one linear program	294	AirShower.thm_2_9_2_tmin	PROVED	When some tolerance is feasible; tau_min attained.
+Theorem 2.9(2), some tolerance is feasible	294	AirShower.thm_2_9_2_tol	PROVED	Positive uncertainties and nonnegative caps (the zero source at a large tolerance).
+Theorem 2.9(3), domain guard and exact Charnes-Cooper linear program with attainment	295,300	AirShower.thm_2_9_3	PROVED	L_max > 0; positive luminosity coefficients.
+Theorem 2.10, monotone conic contraction and D_cone monotone	303-320	AirShower.thm_2_10	PROVED	sigma_J taken as any function non-increasing in effective counts and non-decreasing in the floor (the paper gives no formula); baseline ceilings and caps >= 0.
+Theorem 2.5(3), the statistic Delta D_bin	231-234		NOT COUNTED	A definition; no claim.
+Eq. (2.5)-(2.6) chi-bar-squared law and weight-free bound	183-190		not formalized	Rests on the chi-bar-squared theory of orthant projections; not formalized here.
+IUT conservativeness across models	192		not formalized	Rests on Berger (1982); not formalized here.
+Remarks 2.2 and 2.8; Sections 3-7 data, tables, runs, figures, open questions	142-144,271-275,324-705		NOT COUNTED	Run outputs, data analysis and prose.
