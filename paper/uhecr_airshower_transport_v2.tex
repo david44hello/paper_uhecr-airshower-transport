@@ -70,20 +70,30 @@
 \subjclass[2020]{Primary 62P35; Secondary 85A35, 90C25, 90C05}
 \keywords{ultra-high-energy cosmic rays, depth of shower maximum, mixture variance, concave minimization, chi-bar-squared test, linear programming duality, Pierre Auger Observatory}
 
+\usepackage{enumitem}
+\usepackage{xurl}
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25327495}{First version: December 17, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-On the $56$-element simplex of nuclear masses, the variance of the shower-maximum depth $\Xmax$ is unchanged by additive hadronic depth shifts and is concave in the mass weights. That concavity gives closed-form upper bounds on the proton fraction of ultra-high-energy cosmic rays ($10^{17.7}\text{--}10^{20.2}\,\mathrm{eV}$). Because additive shifts cancel out, these bounds avoid both the $\pm 20\text{--}35\,\mathrm{g\,cm^{-2}}$ spread in mean depth $\langle \Xmax \rangle$ across post-LHC simulators and the $30\text{--}60\%$ shortfall of simulated muons on the ground (the Muon Puzzle). On the May 2026 Pierre Auger fluorescence data ($58{,}453$ events), these variance cones rule out pure protons above $10^{18.7}\,\mathrm{eV}$ at $10.94\sigma$ conservative ($11.57\sigma$ calibrated) across all five post-LHC models, and keep protons below $16.7\%$ at $10^{19.15}\,\mathrm{eV}$ and below $17.3\%$ at $10^{19.71}\,\mathrm{eV}$. Inside a linear cascade polytope for arbitrary extragalactic sources rather than power-law templates, the same bounds cut upper limits on high-rigidity luminosity, and in a modeled design benchmark next-generation neutrino detectors lower multi-messenger blindness by $66.5\%$. The main mathematical results are verified in Lean.\footnotemark
+On the $56$-element simplex of nuclear masses, the variance of the shower-maximum depth $\Xmax$ is unchanged by additive hadronic depth shifts and is concave in the mass weights. That concavity gives closed-form upper bounds on the proton fraction of ultra-high-energy cosmic rays ($10^{17.7}\text{--}10^{20.2}\,\mathrm{eV}$). Because additive shifts cancel out, these bounds avoid both the $\pm 20\text{--}35\,\mathrm{g\,cm^{-2}}$ spread in mean depth $\langle \Xmax \rangle$ across post-LHC simulators and the $30\text{--}60\%$ shortfall of simulated muons on the ground (the Muon Puzzle). On the May 2026 Pierre Auger fluorescence data ($58{,}453$ events), these variance cones rule out pure protons above $10^{18.7}\,\mathrm{eV}$ at $10.94\sigma$ conservative ($11.57\sigma$ calibrated) across all five post-LHC models, and keep protons below $16.7\%$ at $10^{19.15}\,\mathrm{eV}$ and below $17.3\%$ at $10^{19.71}\,\mathrm{eV}$. Inside a linear cascade polytope for arbitrary extragalactic sources rather than power-law templates, the same bounds cut upper limits on high-rigidity luminosity, and in a modeled design benchmark next-generation neutrino detectors lower multi-messenger blindness by $66.5\%$. The main results are verified in Lean.\footnotemark[2]
 \end{abstract}
-\footnotetext{Theorems 2.1, 2.3, 2.4, 2.5(1)--(2), 2.6, 2.7, 2.9 and 2.10 are proved in Lean 4 from Lean's three standard axioms alone and checked with lake comparator using nanoda 0.4.32. The chi-bar-squared calibration of the orthant statistic and its use across models, and the data analyses and numerical results of Sections 3--7, are not formalized. Lean source: \url{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v1/lean}}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 12:26 UTC} --- v1 (GitHub): Full PDF, \LaTeX{} source, and verified Lean~4 formalization posted publicly (\url{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v1}).
+\item \textbf{2026-12-17, 22:07 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25327495}{doi:10.5281/zenodo.25327495} (latest version at \href{https://doi.org/10.5281/zenodo.25327494}{doi:10.5281/zenodo.25327494}).
+\item \textbf{2026-12-20, 16:19 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25457065}{doi:10.5281/zenodo.25457065} and GitHub \url{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v2}
+\end{itemize}}
+\footnotetext[2]{The main results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v2/lean} (Details: All eight main mathematical theorems of Section 2 (Theorems 2.1, 2.3, 2.4, 2.5(1)--(2), 2.6, 2.7, 2.9, and 2.10) are proved in Lean 4 from Lean's three standard axioms alone with zero custom axioms. The chi-bar-squared / Berger IUT calibration remarks and the empirical Pierre Auger data analyses and numerical results of Sections 3--7 lie outside the Lean formalization.)}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 

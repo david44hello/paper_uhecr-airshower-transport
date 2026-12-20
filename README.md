@@ -1,9 +1,10 @@
 # Cosmic-Ray Air Showers Rule Out Pure Protons Above Five Quintillion Electron Volts
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Release:** `v2` (December 20, 2026 — Page-1 Lean verification summary update, mathematics and Lean source unchanged; first version December 17, 2026)  
+**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25457065](https://doi.org/10.5281/zenodo.25457065) · [Zenodo (latest version): 10.5281/zenodo.25327494](https://doi.org/10.5281/zenodo.25327494)
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source with figures, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Cosmic-Ray Air Showers Rule Out Pure Protons Above Five Quintillion Electron Volts*.
+This repository contains the frozen manuscript (`v2`), public LaTeX source with figures, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Cosmic-Ray Air Showers Rule Out Pure Protons Above Five Quintillion Electron Volts*.
 
 ## Summary
 
@@ -13,8 +14,8 @@ On the `56`-element simplex of nuclear masses, the variance of the shower-maximu
 
 | Path | Description |
 | --- | --- |
-| `paper/uhecr_airshower_transport_v1.pdf` | Frozen `v1` manuscript PDF (20 pages) |
-| `paper/uhecr_airshower_transport.tex` | Public LaTeX source for `v1` |
+| `paper/uhecr_airshower_transport_v2.pdf` | Frozen `v2` manuscript PDF (20 pages, MD5 `3eab426d5d496a78cd5a4fdd3b80045c`) |
+| `paper/uhecr_airshower_transport_v2.tex` | Public LaTeX source for `v2` (MD5 `80bb091f6a927f7b94c88c96e3f10d18`) |
 | `paper/figures/` | Four publication figure PDFs (`fig1_proton_ceiling_landscape.pdf`, `fig2_variance_cone_and_hybrid.pdf`, `fig3_cascade_polytope.pdf`, `fig4_observatory_codesign.pdf`) |
 | `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`38` mapped declarations across `19` `.lean` files, `0` custom axioms, `0` cited axioms) |
 | `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
@@ -22,7 +23,7 @@ On the `56`-element simplex of nuclear masses, the variance of the shower-maximu
 
 ## Lean 4 Verification Scope
 
-- **Scope (`38` unconditional declarations across `38` mapped rows of `42` total rows, `0` custom axioms, `0` cited axioms; chi-bar-squared calibration, intersection-union conservativeness, and Sections 3–7 data analyses remain in paper):** Theorems 2.1, 2.3, 2.4, 2.5(1)–(2), 2.6, 2.7, 2.9, and 2.10 are proved in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`) and checked with `lake comparator` using `nanoda 0.4.32`. The chi-bar-squared calibration of the orthant statistic and its use across models, together with the data analyses and numerical results of Sections 3–7, are not formalized. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+- **Scope (`1B` — `38` unconditional declarations across `38` mapped rows of `42` total rows, `0` custom axioms, `0` cited axioms; chi-bar-squared calibration, intersection-union conservativeness, and Sections 3–7 data analyses remain in paper):** The main results (Theorems 2.1, 2.3, 2.4, 2.5(1)–(2), 2.6, 2.7, 2.9, and 2.10) are verified in Lean 4 using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), checked with `lake comparator` using `nanoda 0.4.32`. The chi-bar-squared calibration of the orthant statistic and its use across models, together with the data analyses and numerical results of Sections 3–7, are not formalized. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
 
 ## How to Verify
 
