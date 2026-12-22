@@ -1,0 +1,728 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={Cosmic-Ray Air Showers Rule Out Pure Protons Above Five Quintillion Electron Volts},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\newcommand{\Xmax}{X_{\max}}
+\newcommand{\lgE}{\log_{10}(E/\mathrm{eV})}
+\newcommand{\sigp}{\sigma_{p\text{-air}}^{\mathrm{inel}}}
+\newcommand{\lamp}{\lambda_{p\text{-air}}}
+\newcommand{\bfw}{\mathbf{w}}
+\newcommand{\bfq}{\mathbf{q}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfZ}{\mathbf{Z}}
+\newcommand{\bfdelta}{\boldsymbol{\delta}}
+\newcommand{\bfmu}{\boldsymbol{\mu}}
+\newcommand{\bfsigma}{\boldsymbol{\sigma}}
+\newcommand{\bfSigma}{\boldsymbol{\Sigma}}
+\newcommand{\bfP}{\mathbf{P}}
+\newcommand{\bfT}{\mathbf{T}}
+\newcommand{\bfJ}{\mathbf{J}}
+\newcommand{\bfe}{\mathbf{e}}
+\newcommand{\bfI}{\mathbf{I}}
+\newcommand{\bfH}{\mathbf{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\R}{\mathbb{R}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheoremstyle{breakoq}
+  {6pt}{6pt}{\normalfont}{}{\bfseries}{.}{\newline}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakoq}
+\newtheorem{openquestion}{Open Question}[section]
+\newtheorem{conjecture}[openquestion]{Conjecture}
+
+\numberwithin{equation}{section}
+
+\title[Air Showers Rule Out Pure-Proton Cosmic Rays]{Cosmic-Ray Air Showers Rule Out Pure Protons Above Five Quintillion Electron Volts}
+\author{Dave Goel}
+\subjclass[2020]{Primary 62P35; Secondary 85A35, 90C25, 90C05}
+\keywords{ultra-high-energy cosmic rays, depth of shower maximum, mixture variance, concave minimization, chi-bar-squared test, linear programming duality, Pierre Auger Observatory}
+
+\usepackage{enumitem}
+\usepackage{xurl}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25327495}{December 17, 2026, 22:07 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RMNZW.YRYAG}{mathpreprints.org/RMNZW.YRYAG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+On the $56$-element simplex of nuclear masses, the variance of the shower-maximum depth $\Xmax$ is unchanged by additive hadronic depth shifts and is concave in the mass weights. That concavity gives closed-form upper bounds on the proton fraction of ultra-high-energy cosmic rays ($10^{17.7}\text{--}10^{20.2}\,\mathrm{eV}$). Because additive shifts cancel out, these bounds avoid both the $\pm 20\text{--}35\,\mathrm{g\,cm^{-2}}$ spread in mean depth $\langle \Xmax \rangle$ across post-LHC simulators and the $30\text{--}60\%$ shortfall of simulated muons on the ground (the Muon Puzzle). On the May 2026 Pierre Auger fluorescence data ($58{,}453$ events), these variance cones rule out pure protons above $10^{18.7}\,\mathrm{eV}$ at $10.94\sigma$ conservative ($11.57\sigma$ calibrated) across all five post-LHC models, and keep protons below $16.7\%$ at $10^{19.15}\,\mathrm{eV}$ and below $17.3\%$ at $10^{19.71}\,\mathrm{eV}$. Inside a linear cascade polytope for arbitrary extragalactic sources rather than power-law templates, the same bounds cut upper limits on high-rigidity luminosity, and in a modeled design benchmark next-generation neutrino detectors lower multi-messenger blindness by $66.5\%$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/RMNZW.YRYAG}{mathpreprints.org/RMNZW.YRYAG} and \href{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 22:07 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25327495}{doi:10.5281/zenodo.25327495} (latest \href{https://doi.org/10.5281/zenodo.25327494}{25327494}) \textperiodcentered{} \href{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 17:37 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25457065}{doi:10.5281/zenodo.25457065} \textperiodcentered{} \href{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.05132}{Hexagon 2612.05132}
+\item \textbf{2026-12-22, 15:11 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25531921}{doi:10.5281/zenodo.25531921} \textperiodcentered{} \href{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/RMNZW.YRYAG/mv3/}{mv3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_uhecr-airshower-transport/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). All 38 checked statements (including all eight main mathematical theorems of Section~2: Theorems~2.1, 2.3, 2.4, 2.5(1)--(2), 2.6, 2.7, 2.9, and~2.10) are proved unconditionally using only Lean's three standard axioms. The conditions of the model enter as hypotheses: nonnegative transport coefficients, positive event counts and flux uncertainties, a flux uncertainty that does not grow with the counts, and positive probability of each occupied bin. The chi-bar-squared and Berger IUT calibration remarks and the empirical Pierre Auger data analyses and numerical results of Sections~3--7 are not formalized in Lean.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Ultra-high-energy cosmic rays (UHECRs) hit Earth's atmosphere at energies from $10^{17.7}$ to $10^{20.2}\,\mathrm{eV}$, reaching proton--nucleon center-of-mass energies $\sqrt{s} = \sqrt{2 m_p E} \approx 31\text{--}545\,\mathrm{TeV}$, far past the Large Hadron Collider~\cite{Gre66,ZK66,Aug12,Aug14,Aug20,Aug26}. Figuring out what particles these are and where they come from is Question~6 of the U.S.\ National Research Council's eleven science questions for the new century: \emph{``How do cosmic accelerators work and what are they accelerating?''}~\cite{NRC03}.
+
+Two modeling assumptions still limit what air-shower records can establish without model bias. To turn the depth of shower maximum $\Xmax$ into nuclear mass, analyses rely on post-LHC hadronic generators (EPOS-LHC, EPOS-LHC-R, Sibyll~2.3d, Sibyll~2.3e, and QGSJETII-04) whose predicted mean depths $\langle \Xmax \rangle$ differ by $\pm 20\text{--}35\,\mathrm{g\,cm^{-2}}$~\cite{DeD13,Evo26,Vic25,Aug26}. Ground arrays also record $30\text{--}60\%$ more muons than simulations predict, the Muon Puzzle~\cite{Alb22,Vic25}. Because standard composition studies fit four-mass templates under fixed or globally shifted models, it remains unclear whether an unknown hadronic depth shift could make a pure-proton beam look heavy.
+
+Extragalactic propagation fits of spectra, composition, neutrinos, and $\gamma$-rays~\cite{Aug17,Aug23,Aug24,Ung15,Hei16,Hei19,BGG06,Bat22,Pod26} likewise restrict sources to parametric power laws $Q_A(E) \propto f_A E^{-\gamma} f_{\mathrm{cut}}(E/Z R_{\max})$ with a single redshift index $(1+z)^m$, and even codes built on precomputed linear transport tensors~\cite{Hei19,Bat22} search only inside that low-dimensional family.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_proton_ceiling_landscape.pdf}
+\caption{Composition inference from Pierre Auger Observatory fluorescence data ($\lgE \in [18.5, 19.75]$). \textbf{(a)}~Prior mean-$\langle\Xmax\rangle$ inference: $\pm 20\text{--}35\,\mathrm{g\,cm^{-2}}$ post-LHC generator depth shifts yield exact mean-only blindness twins (Theorem~\ref{thm:twins}), so the mean alone does not restrict the proton fraction $w_p \in [0,1]$. \textbf{(b)}~Shift-immune variance and $56$-mass mixture cones (Theorems~\ref{thm:shift-inv}--\ref{thm:tiers23}): the red hatched area is ruled out across all five post-LHC generators at once ($10.94\sigma$ conservative / $11.57\sigma$ calibrated pure-proton exclusion above $10^{18.7}\,\mathrm{eV}$). Simultaneous $95\%$ Bonferroni ($\beta = 2.5$) ceilings give $w_p \le 16.7\%$ at $10^{19.15}\,\mathrm{eV}$ and $\le 17.3\%$ at $10^{19.71}\,\mathrm{eV}$ (green feasible band); the orange dash-dot curve is the Tier-2 zero-mean-depth bound ($\le 33.5\%$ at $10^{19.15}\,\mathrm{eV}$ and $\le 32.4\%$ at $10^{19.71}\,\mathrm{eV}$).}
+\label{fig:landscape}
+\end{figure}
+
+Here we replace both parametric choices with exact convex-cone feasibility, linear-programming duality, and conditional variance bounds, checking every result against two public Pierre Auger Observatory datasets: the May 2026 Phase-I fluorescence catalog ($58{,}453$ events across $20$ energy bins)~\cite{Aug26} and the Pierre Auger Open Data surface and hybrid catalogs ($13{,}070$ unrescaled SD1500 events above $10^{18.5}\,\mathrm{eV}$ and $1{,}235$ quality-cut hybrid events)~\cite{Aug24Data}. Figure~\ref{fig:landscape} compares prior mean-depth ambiguity against the shift-immune proton ceilings, and Table~\ref{tab:overview} lists each result next to prior work.
+
+\begin{table}[t!]
+\centering
+\caption{Summary comparison between prior parametric approaches and the exact convex-cone framework developed in this paper.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.42\textwidth} @{}}
+\toprule
+\textbf{Inference Pillar} & \textbf{Prior Literature} & \textbf{This Paper} \\
+\midrule
+Composition from $\Xmax$ moments & Four-mass template fits sensitive to $\pm 20\text{--}35\,\mathrm{g\,cm^{-2}}$ mean shifts~\cite{Aug14,Vic25,Evo26} & Exact additive-shift-immune $56$-mass variance cones (Theorems~\ref{thm:shift-inv}--\ref{thm:tiers23}): $10.94\sigma$ conservative pure-proton exclusion; $w_p^{\max} \le 16.7\%$ at $10^{19.15}\,\mathrm{eV}$ and $\le 17.3\%$ at $10^{19.71}\,\mathrm{eV}$ \\
+\addlinespace[3pt]
+Full $\Xmax$ histograms & Fixed or globally shifted parametric model fits~\cite{Aug14,Aug26} & Exact $41$-shift bin-by-bin convex deviance cone (Theorem~\ref{thm:hist-cone}): $\Delta D_{\mathrm{bin}} = 371.65\text{--}403.04$ across all five models ($0/100$ stress-test exceedances) \\
+\addlinespace[3pt]
+Hybrid $\Xmax$--$S_{38}$ tests & Generator-dependent templates affected by the Muon Puzzle~\cite{Aug16b,Alb22} & Affine-shift and power-law $S_{38}$-scale invariant OLS-detrended covariance test (Theorem~\ref{thm:hybrid}) audited on $1{,}235$ public hybrid events \\
+\addlinespace[3pt]
+Extragalactic propagation & Power-law rigidity cutoffs $f_A E^{-\gamma} f_{\mathrm{cut}}(E/ZR_{\max})$~\cite{Aug17,Hei19,Aug23,Aug24} & Nonparametric $2{,}610$-column cascade polytope + Charnes--Cooper LP (Theorem~\ref{thm:polytope}): cuts $f(R\ge 10^{19.3}\,\mathrm{V})$ from $97.7\text{--}97.9\%$ to $\le 73.1\text{--}75.0\%$ ($49.3\text{--}51.8\%$ full-exposure tail) \\
+\addlinespace[3pt]
+Observatory co-design & Parametric Fisher-information proxies for single-model fits~\cite{Aug16a,Oli21,Aar21,Alv20} & Monotone conic-contraction benchmark (Theorem~\ref{thm:codesign}): neutrino channel cuts composite blindness by $66.5\%$ vs.\ baseline ($64.6\%$ vs.\ Fisher proxy) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At fixed energy, any common additive shift in hadronic depth cancels from the mixture variance $V_m(\bfw; E)$ on the $56$-element simplex. Because $V_m$ is concave in $\bfw$, its minimum over the $55$ heavier nuclei occurs at a single heavy species, which gives a closed-form quadratic bound on the proton fraction (Theorem~\ref{thm:cone}; Sections~\ref{sec:theory-tiers}--\ref{sec:theory-hist} and~\ref{sec:results-tier1}--\ref{sec:results-hist}). Even without assuming additive shifts, a bound that uses no mean depths at all still keeps the proton fraction at $\le 33.5\%$ at $10^{19.15}\,\mathrm{eV}$ and $\le 32.4\%$ at $10^{19.71}\,\mathrm{eV}$. Splitting proton depth as $\Xmax = X_1 + \Delta X$ also gives a conditional inequality on the first interaction requiring $\sigp \ge 621.6\,\mathrm{mb}$ at $10^{19.15}\,\mathrm{eV}$ and $\sigp \ge 641.0\,\mathrm{mb}$ at $10^{19.71}\,\mathrm{eV}$ if pure protons are to survive there (Theorem~\ref{thm:tiers23}).
+
+Sections~\ref{sec:theory-hybrid} and~\ref{sec:results-hybrid} next study mean-only blindness twins and event-by-event correlations between fluorescence and surface signals. After sample OLS detrending, the covariance and correlations of $(\Xmax, \ln S_{38})$ are unchanged by affine depth shifts in $\lgE$ and power-law rescalings of the total surface signal $S_{38}$ (Theorem~\ref{thm:hybrid}). A paired bootstrap on the $10\%$ public hybrid catalog refitting both OLS trends in each draw gives negative point estimates in all seven bands, although this $10\%$ subset alone gives only borderline statistical evidence.
+
+The last two sections (Sections~\ref{sec:theory-cascade} and~\ref{sec:results-cascade}) drop power-law source models and propagate arbitrary nonnegative nuclear spectra through a linear analytic CMB+EBL cascade matrix with $2{,}610$ columns (Theorem~\ref{thm:polytope}), fitted to unrescaled Auger SD1500 counts and simultaneous $95\%$ Bonferroni proton bounds at $\beta = 2.5$ with no extrapolation past the last fluorescence bin. Even with no $\Xmax$ input, strong AGN/quasar evolution ($m = 5.0$) misses the joint spectrum and IceCube/Fermi-LAT limits by box distance $\tau_{\min} = 9.50$. Adding the proton bounds cuts the high-rigidity luminosity fraction $f(R \ge 10^{19.3}\,\mathrm{V})$ and tightens cosmogenic neutrino fluxes. In a four-channel design benchmark (Theorem~\ref{thm:codesign}), devoting the unit budget to next-generation neutrino detectors lowers composite blindness by $66.5\%$ below 2026 levels. All theorems state their domains and edge cases directly, and the tables report unrescaled public data apart from sensitivity runs together with raw distances, analytical bounds, and Monte Carlo controls.
+
+\section{Exact Convex Cones, Conditional Variance Inequalities, and Duality Theory}\label{sec:theory}
+
+\subsection{Three-Tier Nested Composition Hierarchy on the \texorpdfstring{$56$}{56}-Element Simplex}\label{sec:theory-tiers}
+
+Let $\Delta_{56} := \{\bfw \in \R_{\ge 0}^{56} : \sum_{A=1}^{56} w_A = 1\}$ be the nuclear mass simplex ($A = 1,\dots,56$). At fixed energy $E$ under hadronic template model $m \in \cM$, denote by $\mu_{m,A}(E)$ and $\sigma_{m,A}(E)$ the intrinsic mean and standard deviation of $\Xmax$ for species $A$.
+
+\begin{theorem}[Fixed-Energy Additive-Shift Invariance]\label{thm:shift-inv}
+At any fixed energy $E$, for any composition $\bfw \in \Delta_{56}$ and any common additive depth shift $\Delta X_{\mathrm{had}} \in \R$ transforming $\mu_{m,A}(E) \mapsto \mu_{m,A}(E) + \Delta X_{\mathrm{had}}$ for all $A \in \{1,\dots,56\}$, the mixture variance
+\begin{equation}\label{eq:mix-var}
+V_m(\bfw; E) \;=\; \sum_{A=1}^{56} w_A \sigma_{m,A}^2(E) \;+\; \sum_{A=1}^{56} w_A \mu_{m,A}^2(E) \;-\; \left(\sum_{A=1}^{56} w_A \mu_{m,A}(E)\right)^2
+\end{equation}
+is identically invariant to $\Delta X_{\mathrm{had}}$.
+\end{theorem}
+
+\begin{proof}
+Under $\tilde{\mu}_{m,A} = \mu_{m,A} + \Delta X_{\mathrm{had}}$, the mixture mean shifts by the same constant, $\tilde{\mu}_{\bfw} = \mu_{\bfw} + \Delta X_{\mathrm{had}}$, so $\tilde{\mu}_{m,A} - \tilde{\mu}_{\bfw} = \mu_{m,A} - \mu_{\bfw}$ for every $A$. By the law of total variance, $V_m(\bfw; E) = \sum_A w_A \sigma_{m,A}^2 + \sum_A w_A(\mu_{m,A} - \mu_{\bfw})^2$, which does not depend on $\Delta X_{\mathrm{had}}$.
+\end{proof}
+
+\begin{remark}[Measured-bin scope]\label{rem:bin-scope}
+Theorems~\ref{thm:shift-inv} and~\ref{thm:cone} are exact fixed-energy identities. Inside a finite experimental energy bin, such as the $0.1\,\mathrm{dex}$ fluorescence bins or the wider final bin $\lgE \in [19.60, 21.00]$ with representative energy $19.710$, two finite-bin effects arise. First, an energy-dependent shift $\Delta X_{\mathrm{had}}(E)$ changes the between-energy variance by $\operatorname{Var}(\Delta X_{\mathrm{had}}(E)) + 2\operatorname{Cov}(\mu(E), \Delta X_{\mathrm{had}}(E))$. Second, even at zero shift, correlating nuclear mass with energy inside a bin can nudge the bin-integrated variance slightly below the point evaluation at $19.710$. All Tier-1 and Tier-2 moment ceilings in Section~\ref{sec:results-tier1} are therefore stated as representative-energy fixed-energy scenarios. Full detector-folded bin histograms are checked separately via Theorem~\ref{thm:hist-cone}.
+\end{remark}
+
+\begin{theorem}[Tier 1: $56$-Mass Concave-Minimization Proton Ceiling and Monotonicity]\label{thm:cone}
+Fix $m \in \cM$, energy $E$, and variance ceiling $V_{\mathrm{obs}} > 0$.
+\begin{enumerate}
+\item \emph{(Extreme-point attainment.)} Because $\nabla_{\bfw}^2 V_m(\bfw; E) = -2\,\bfmu_m \bfmu_m^\top \preceq \mathbf{0}$ has rank at most $1$, $V_m$ is concave on $\Delta_{56}$. For every fixed proton fraction $w_1 = w_p \in [0,1)$, its global minimum over the remaining slice $\cS(w_p) = \{\bfw \in \Delta_{56} : w_1 = w_p\}$ is attained at a single heavy species $h \in \{2,\dots,56\}$:
+\begin{equation}\label{eq:vmin}
+V_m^{\min}(w_p; E) \;=\; \min_{h\in\{2,\dots,56\}} v_{m,h}(w_p; E), \qquad v_{m,h}(w_p; E) := w_p \sigma_{m,1}^2 + (1-w_p)\sigma_{m,h}^2 + w_p(1-w_p)\Delta\mu_{m,h}^2,
+\end{equation}
+where $\Delta\mu_{m,h} := \mu_{m,1} - \mu_{m,h}$.
+\item \emph{(Exact closed-form supremum.)}
+  \begin{itemize}
+  \item If $V_{\mathrm{obs}} \ge \sigma_{m,1}^2$, pure proton is feasible ($w_p^{\max} = 1$).
+  \item If $V_{\mathrm{obs}} < \min_{h\in\{1,\dots,56\}} \sigma_{m,h}^2$, the feasible composition set $\cW_m(V_{\mathrm{obs}})$ is empty.
+  \item If $\min_{h\ge 2}\sigma_{m,h}^2 \le V_{\mathrm{obs}} < \sigma_{m,1}^2$, then for every $h \in \{2,\dots,56\}$ with $\sigma_{m,h}^2 \le V_{\mathrm{obs}}$, $\{w_p \in [0,1] : v_{m,h}(w_p) \le V_{\mathrm{obs}}\} = [0, w_{m,h}^*]$ with rationalized endpoint (continuous at $\Delta\mu_{m,h} = 0$, where $b_{m,h} = \sigma_{m,1}^2 - \sigma_{m,h}^2 > 0$)
+  \begin{equation}\label{eq:wp-star}
+  w_{m,h}^*(V_{\mathrm{obs}}; E) \;=\; \frac{2(V_{\mathrm{obs}} - \sigma_{m,h}^2)}{b_{m,h} + \sqrt{b_{m,h}^2 - 4\Delta\mu_{m,h}^2(V_{\mathrm{obs}} - \sigma_{m,h}^2)}} \;\in\; [0,1), \qquad b_{m,h} := \sigma_{m,1}^2 - \sigma_{m,h}^2 + \Delta\mu_{m,h}^2.
+  \end{equation}
+  Maximizing over $m \in \cM$ and all feasible $h \ge 2$ gives $w_p^{\max}(V_{\mathrm{obs}}; \cM, E) = \max_{m,h} w_{m,h}^*$.
+  \end{itemize}
+\item \emph{(Width-stretch and width-exponent monotonicity.)}
+  \begin{enumerate}
+  \item Under uniform fluctuation-width perturbation $\sigma_{m,A} \mapsto (1+\epsilon_\sigma)\sigma_{m,A}$ with $|\epsilon_\sigma| \le \delta_\sigma < 1$, both the largest proton ceiling $w_p^{\max}$ and the smallest pure-proton orthant distance $T_{\mathrm{var}}^2$ occur at the lower boundary $\epsilon_\sigma = -\delta_\sigma$.
+  \item Under the mass-width family $\sigma_{m,A}^2(\beta) = \sigma_{m,\mathrm{Fe}}^2 + (\sigma_{m,p}^2 - \sigma_{m,\mathrm{Fe}}^2)(1 - \ln A/\ln 56)^\beta$ for $0 < \beta_{\min} \le \beta \le \beta_{\max}$, whenever $\sigma_{m,p} \ge \sigma_{m,\mathrm{Fe}}$ each $\sigma_{m,A}^2(\beta)$ is non-increasing in $\beta$. Hence $v_{m,h}(w_p; E, \beta)$ is minimized and $w_p^{\max}(V_{\mathrm{obs}}; E, \beta)$ is maximized over the entire continuum $\beta \in [\beta_{\min}, \beta_{\max}]$ at the single upper endpoint $\beta = \beta_{\max}$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Concavity of $V_m$ on the compact convex slice $\cS(w_p)$ forces its global minimum onto an extreme point of $\cS(w_p)$ by Bauer's minimum principle.
+(2)~When $\sigma_{m,h}^2 \le V_{\mathrm{obs}} < \sigma_{m,1}^2$, the quadratic $v_{m,h}$ is concave with $v_{m,h}(0) \le V_{\mathrm{obs}} < v_{m,h}(1)$. That guarantees a unique root $w_{m,h}^* \in [0,1)$, while any second root for $\Delta\mu_{m,h} \neq 0$ lies strictly in $(1,\infty)$. Rationalizing $(b - \sqrt{b^2 - 4ac})/(2a) = 2c/(b + \sqrt{b^2 - 4ac})$ removes the $0/0$ singularity at $\Delta\mu_{m,h} = 0$ and recovers the linear limit $(V_{\mathrm{obs}} - \sigma_{m,h}^2)/(\sigma_{m,1}^2 - \sigma_{m,h}^2)$.
+(3a)~Since $\partial v_{m,h}/\partial \sigma_{m,1}^2 = w_p \ge 0$ and $\partial v_{m,h}/\partial \sigma_{m,h}^2 = 1-w_p \ge 0$, $v_{m,h}$ is non-decreasing in $\epsilon_\sigma$. For $T_{\mathrm{var}}^2(\epsilon_\sigma) = \min_{\bfdelta \ge \mathbf{0}} \|(1+\epsilon_\sigma)\bfsigma_{m,1} + \bfdelta - \bfsigma_{\mathrm{obs}}\|_{\bfSigma^{-1}}^2$, choosing $\epsilon_\sigma = -\delta_\sigma$ enlarges the shifted nonnegative orthant $\{(1+\epsilon_\sigma)\bfsigma_{m,1} + \bfdelta : \bfdelta \ge \mathbf{0}\}$ and minimizes the Mahalanobis distance.
+(3b)~Because $0 \le 1 - \ln A/\ln 56 \le 1$, differentiating gives $\partial \sigma_{m,A}^2/\partial \beta = (\sigma_{m,p}^2 - \sigma_{m,\mathrm{Fe}}^2)(1 - \ln A/\ln 56)^\beta \ln(1 - \ln A/\ln 56) \le 0$ for all $A \in \{1,\dots,56\}$ (with $0^\beta = 0$ for $\beta > 0$ at $A=56$).
+\end{proof}
+
+To test pure-proton feasibility jointly across energy bins $b \in \cB$ ($d = |\cB|$) under a working Gaussian covariance model $\bfSigma_{\mathrm{tot}} = \operatorname{diag}(\bfsigma_{\mathrm{stat}}^2) + \bfSigma_{\mathrm{sys}}$, we solve the convex orthant quadratic program
+\begin{equation}\label{eq:orthant-qp}
+T_{\mathrm{var}}^2(m) \;=\; \min_{\bfdelta \ge \mathbf{0}} \big(\bfsigma_{m,1} + \bfdelta - \bfsigma_{\mathrm{obs}}\big)^\top \bfSigma_{\mathrm{tot}}^{-1} \big(\bfsigma_{m,1} + \bfdelta - \bfsigma_{\mathrm{obs}}\big), \qquad T_{\mathrm{var}}(\cM) := \min_{m\in\cM} \sqrt{T_{\mathrm{var}}^2(m)}.
+\end{equation}
+Under the single-model least-favorable boundary null $\bfZ := \bfsigma_{\mathrm{obs}} - \bfsigma_{m,1} \sim \mathcal{N}(\mathbf{0}, \bfSigma_{\mathrm{tot}})$, let $\Pi_{\cC}(\bfZ)$ be the $\bfSigma_{\mathrm{tot}}^{-1}$-projection of $\bfZ$ onto $\cC = \R_{\ge 0}^d$. By Moreau's decomposition, $T_{\mathrm{var}}^2(m) = \|\bfZ - \Pi_{\cC}(\bfZ)\|_{\bfSigma_{\mathrm{tot}}^{-1}}^2$ follows the chi-bar-squared ($\bar{\chi}^2$) mixture
+\begin{equation}\label{eq:chibar}
+T_{\mathrm{var}}^2(m) \;\sim\; \sum_{k=0}^d w_k \,\chi_k^2.
+\end{equation}
+Here $\chi_0^2 \equiv 0$ is a point mass at zero with weight $w_0 = P(\bfZ \in \R_{\ge 0}^d)$, and $w_k$ is the probability that $\Pi_{\cC}(\bfZ)$ lands on a face of codimension $k$ ($k$ zero coordinates and $d-k$ positive coordinates, or $k$ active coordinates in the polar-cone residual $\bfZ - \Pi_{\cC}(\bfZ)$). For any $t > 0$, the exact survival probability is $p_{\bar{\chi}^2}(t) = \sum_{k=1}^d w_k P(\chi_k^2 \ge t)$. Because $\chi_d^2$ stochastically dominates $\chi_k^2$ for every $k \le d$, this yields an exact weight-free upper bound:
+\begin{equation}\label{eq:pcons}
+p_{\bar{\chi}^2}(t) \;\le\; P(\chi_d^2 \ge t) \;=:\; p_{\mathrm{cons}} \quad (t > 0), \qquad Z_{\mathrm{cons}} := \Phi^{-1}(1 - p_{\mathrm{cons}}).
+\end{equation}
+
+Alongside raw distance $T_{\mathrm{var}}$ and $(p_{\mathrm{cons}}, Z_{\mathrm{cons}})$, we compute Monte Carlo orthant-calibrated significance $Z_{\mathrm{cal}} := \Phi^{-1}(1 - \hat{p}_{\bar{\chi}^2})$ from $20{,}000$ independent projections under three covariance regimes: the working systematic correlation matrix, rank-$1$ ($r = 1$), and diagonal ($r = 0$). Because the composite five-model null is a union over $m \in \cM$ and $T_{\mathrm{var}}(\cM) = \min_{m\in\cM} T_{\mathrm{var}}(m)$, the Intersection--Union Test (IUT) principle~\cite{Ber82} ensures that calibrating $T_{\mathrm{var}}(\cM)$ against the single-model null stays conservative with no multiplicity penalty across models.
+
+\begin{theorem}[Tiers 2 and 3: Zero-Mean-Depth Bound and Conditional First-Interaction Inequality]\label{thm:tiers23}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Tier 2: zero mean-depth model.)} For completely arbitrary non-additive nuclear mean depths $\bfmu \in \R^{56}$, $\operatorname{Var}_{\bfw}(\bfmu) \ge 0$ forces $V(\bfw) \ge w_p \sigma_p^2 + (1-w_p)\sigma_{\min}^2$, where $\sigma_{\min} := \min_{h\ge 2}\sigma_h$. Whenever $\sigma_p^2 > \sigma_{\min}^2$ and $V_{\mathrm{obs}} \ge \sigma_{\min}^2$,
+\begin{equation}\label{eq:tier2}
+w_p^{\max}(\forall \bfmu \in \R^{56}) \;\le\; \min\!\left(1,\; \frac{V_{\mathrm{obs}} - \sigma_{\min}^2}{\sigma_p^2 - \sigma_{\min}^2}\right).
+\end{equation}
+If $\sigma_p^2 = \sigma_{\min}^2 \le V_{\mathrm{obs}}$, every $w_p \in [0,1]$ is feasible in the Tier-2 relaxation over $\bfmu \in \R^{56}$ (e.g.\ for equal means); if $V_{\mathrm{obs}} < \min(\sigma_p^2, \sigma_{\min}^2)$, the feasible set is empty; if $\sigma_p < \sigma_{\min}$ and $\sigma_p^2 \le V_{\mathrm{obs}} < \sigma_{\min}^2$, pure proton stays feasible.
+\item \emph{(Tier 3: conditional first-interaction exponential-atmosphere inequality.)} Decompose proton shower depth as $\Xmax = X_1 + \Delta X$, where $X_1 \sim \operatorname{Exp}(\lamp)$ with $\lamp(E) = m_{\mathrm{air}}/\sigp(E)$ ($m_{\mathrm{air}} = 24{,}078\,\mathrm{mb\cdot g\,cm^{-2}}$ for conservative $\langle A_{\mathrm{air}}\rangle = 14.5\,\mathrm{u}$~\cite{Aug12}; exact dry air $14.548\,\mathrm{u}$ yields $24{,}158\,\mathrm{mb\cdot g\,cm^{-2}}$) and $\Delta X = \Xmax - X_1$ has standard deviation $\sigma_{\Delta X} \ge \sigma_{\Delta X,\min} \ge 0$. Under any correlation bound $|\operatorname{Corr}(X_1,\Delta X)| \le \rho_{\mathrm{atm}} < 1$,
+\begin{align}\label{eq:tier3-floor}
+\inf_{\sigma_{\Delta X} \ge \sigma_{\Delta X,\min}} \operatorname{Var}(X_1 + \Delta X \mid p)
+&\;\ge\; V_{\mathrm{floor}}(\lamp; \sigma_{\Delta X,\min}, \rho_{\mathrm{atm}}) \notag\\
+&\;:=\; (1-\rho_{\mathrm{atm}}^2)\lamp^2 + \max\!\big(0,\; \sigma_{\Delta X,\min} - \rho_{\mathrm{atm}}\lamp\big)^2.
+\end{align}
+Over all $\sigma_{\Delta X} \ge 0$ ($\sigma_{\Delta X,\min} = 0$, worst case at $\sigma_{\Delta X} = \rho_{\mathrm{atm}}\lamp$), $V_{\mathrm{floor}} = (1-\rho_{\mathrm{atm}}^2)\lamp^2$ (while a literal Dirac-delta cascade $\sigma_{\Delta X} \equiv 0$ has $\operatorname{Cov}(X_1,\Delta X) = 0$ and $\operatorname{Var} = \lamp^2$), forcing $\sigp(E) \ge m_{\mathrm{air}}\sqrt{1-\rho_{\mathrm{atm}}^2}/\sqrt{V_{\mathrm{obs}}(E)}$ for any pure-proton universe. Setting $\sigma_{\min} \ge 0$ gives the conditional proton ceiling
+\begin{equation}\label{eq:tier3-wp}
+w_p^{\max}(\mathrm{cond.}) \;\le\; \min\!\left(1,\; \frac{V_{\mathrm{obs}}(E)}{V_{\mathrm{floor}}(\lamp; \sigma_{\Delta X,\min}, \rho_{\mathrm{atm}})}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Immediate from $\operatorname{Var}_{\bfw}(\bfmu) \ge 0$ and $\min_{A\in\{1,\dots,56\}} \sigma_A^2 = \min(\sigma_p^2, \sigma_{\min}^2)$. In the equal-width case, equal means $\bfmu = c\mathbf{1}$ give $\operatorname{Var}_{\bfw}(\bfmu) = 0$, and putting the non-proton weight $1-w_p$ on a species $h \ge 2$ with $\sigma_h = \sigma_{\min}$ gives $V(\bfw) = \sigma_{\min}^2 \le V_{\mathrm{obs}}$ for every $w_p \in [0,1]$.
+(2)~Write $s = \sigma_{\Delta X}$. By Cauchy--Schwarz, $\operatorname{Var}(X_1 + \Delta X) \ge \lamp^2 + s^2 - 2\rho_{\mathrm{atm}}\lamp s = (1-\rho_{\mathrm{atm}}^2)\lamp^2 + (s - \rho_{\mathrm{atm}}\lamp)^2$. Minimizing this convex quadratic over $s \ge \sigma_{\Delta X,\min}$ gives $s^* = \max(\sigma_{\Delta X,\min}, \rho_{\mathrm{atm}}\lamp)$ and exact infimum~\eqref{eq:tier3-floor}. Both consequences follow directly.
+\end{proof}
+
+\subsection{Detector-Folded Histogram Cone with Discrete Bin-by-Bin Shifts}\label{sec:theory-hist}
+
+\begin{theorem}[Detector-Folded Projective Simplex Cone]\label{thm:hist-cone}
+In energy bin $b$, let $G_{m,A}(x; E_b)$ be the generalized Gumbel density for species $A \in \{1,\dots,S\}$ ($S = 9$: $A \in \{1,2,4,7,12,14,20,28,56\}$), $A_b(x)$ the detector acceptance, and $R_b$ the double-Gaussian resolution kernel on $[0, 2000]\,\mathrm{g\,cm^{-2}}$. For each shift $\Delta X_b$ on the $41$-point grid $\cG = \{-80, -76, \dots, +80\}\,\mathrm{g\,cm^{-2}}$ ($4\,\mathrm{g\,cm^{-2}}$ spacing) with positive accepted efficiency $Z_{b,A}(\Delta X_b) := \int_0^{2000} [R_b * (A_b \cdot G_{m,A}(\cdot - \Delta X_b))](x)\,dx > 0$, let $\mathbf{p}_{b,A}(\Delta X_b) \in \Delta_{100}$ be the normalized bin-probability column.
+\begin{enumerate}
+\item Astrophysical fractions $\bfw \in \Delta_S$ map bijectively onto observed normalized histogram weights $\tilde{w}_A = w_A Z_{b,A}/\sum_{A'} w_{A'} Z_{b,A'} \in \Delta_S$, fixing every pure-species vertex ($\bfw = \bfe_1 \iff \tilde{\bfw} = \bfe_1$).
+\item For fixed $\Delta X_b \in \cG$, the Baker--Cousins Poisson deviance
+\begin{equation}\label{eq:deviance}
+D_b(\tilde{\bfw}; \Delta X_b) \;=\; 2\sum_{k=1}^{100}\left[n_{b,k}\ln\frac{n_{b,k}}{N_b(\bfP_b\tilde{\bfw})_k} - \big(n_{b,k} - N_b(\bfP_b\tilde{\bfw})_k\big)\right]
+\end{equation}
+is convex on $\Delta_S$, guaranteeing a unique global optimal value (and a unique weight vector $\tilde{\bfw}^*$ whenever the occupied-bin submatrix of $\bfP_b$ has full column rank $S$).
+\item Minimizing identically over all $41$ discrete shifts $\Delta X_b \in \cG$ for both the pure-proton null and the $S$-species mixture defines the discrete-profile deviance statistic
+\begin{equation}\label{eq:delta-d}
+\Delta D_{\mathrm{bin}}(m) \;:=\; \sum_{b\in\cB} \left[\min_{\Delta X_b \in \cG} D_b(\bfe_1; \Delta X_b) - \min_{\Delta X_b \in \cG,\,\tilde{\bfw}\in\Delta_S} D_b(\tilde{\bfw}; \Delta X_b)\right].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Linearity of convolution and bin integration gives $\mathbf{p}_{\mathrm{obs}}(\bfw) = \sum_A w_A Z_{b,A}\mathbf{p}_{b,A}/\sum_{A'} w_{A'} Z_{b,A'} = \bfP_b\tilde{\bfw}$. Positivity $Z_{b,A} > 0$ yields the inverse $w_A = (\tilde{w}_A/Z_{b,A})/\sum_{A'}(\tilde{w}_{A'}/Z_{b,A'})$, which fixes $\bfe_1$. Composing the convex function $u \mapsto u - n\ln u$ on $(0,\infty)$ with the affine map $\tilde{\bfw} \mapsto N_b(\bfP_b\tilde{\bfw})_k$ gives convexity of $D_b$, with Hessian $2\bfP_b^\top\operatorname{diag}(n_{b,k}/(\bfP_b\tilde{\bfw})_k^2)\bfP_b \succeq \mathbf{0}$ strictly positive definite exactly when the occupied-bin submatrix has full column rank. Because the outer minimization over $\Delta X_b \in \cG$ is non-convex, we solve the convex inner problem to certified KKT tolerance ($< 10^{-6}$) at every one of the $41$ grid shifts, using the exact same solver on live data and on the $100$-trial randomized-prior stress test.
+\end{proof}
+
+\subsection{Mean-Only Blindness Twins and Surface-Signal-Invariant Hybrid Tests}\label{sec:theory-hybrid}
+
+\begin{theorem}[Mean-Only Hadronic-Shift Non-Identifiability]\label{thm:twins}
+At fixed energy $E$, for any two distinct compositions $\bfw^{(1)}, \bfw^{(2)} \in \Delta_{56}$ with $\mu_{\bfw^{(1)}}(E) \neq \mu_{\bfw^{(2)}}(E)$, setting $\Delta X_{\mathrm{had}} := \mu_{\bfw^{(1)}}(E) - \mu_{\bfw^{(2)}}(E)$ produces zero discrepancy in $\langle \Xmax \rangle(E)$. Whenever $V_m(\bfw^{(1)}; E) \neq V_m(\bfw^{(2)}; E)$ (for instance, any two distinct pure species $A_1 \neq A_2$ whenever $\sigma_{m,A}$ is strictly monotone in $A$), the two compositions stay separated in $V_m$ despite exact mean degeneracy.
+\end{theorem}
+
+\begin{proof}
+Immediate from $\mu_{\bfw^{(2)}} + \Delta X_{\mathrm{had}} = \mu_{\bfw^{(1)}}$ and Theorem~\ref{thm:shift-inv}.
+\end{proof}
+
+For hybrid fluorescence--surface events $\{(E_{\mathrm{FD},i}, X_{\max,i}, S_{38,i})\}_{i=1}^N$, define fixed-slope detrended observables $X_{\max}^* := \Xmax - D_E\log_{10}(E_{\mathrm{FD}}/E_0)$ and $\ln S_{38}^* := \ln S_{38} - B^{-1}\ln(E_{\mathrm{FD}}/E_0)$, together with sample-OLS residuals $\hat{X}_{\max}^* := \Xmax - (\hat{a}_X + \hat{b}_X\log_{10} E_{\mathrm{FD}})$ and $\widehat{\ln S}_{38}^* := \ln S_{38} - (\hat{a}_S + \hat{b}_S\log_{10} E_{\mathrm{FD}})$.
+
+\begin{theorem}[Shift- and Surface-Signal-Scale-Immune Hybrid Correlation]\label{thm:hybrid}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Exact invariance classes.)} Fixed-$(D_E, B)$ detrended residual covariance and Pearson ($r_P$), Spearman ($r_S$), and Gideon--Hollister ($r_G$) correlations are identically invariant to constant additive depth shifts $\Delta X_{\mathrm{had}}$ and constant multiplicative rescalings of the total surface signal $S_{38} \mapsto c_0 S_{38}$ ($c_0 > 0$). Sample-OLS detrended residual covariance and $(r_P, r_S, r_G)$ on $(\hat{X}_{\max}^*, \widehat{\ln S}_{38}^*)$ are identically invariant to all affine-in-$\log_{10} E$ depth shifts $\Delta X_{\mathrm{had}}(E) = a_0 + a_1\log_{10}(E/E_0)$ and all multiplicative power-law rescalings $S_{38} \mapsto R_S(E) S_{38}$ with $R_S(E) = c_0(E/E_0)^\alpha$ ($c_0 > 0$, $\alpha \in \R$).
+\item \emph{(Composition sign condition on covariance.)} By the law of total covariance,
+\begin{equation}\label{eq:total-cov}
+\operatorname{Cov}_{\bfw}(X_{\max}^*, \ln S_{38}^*) \;=\; \sum_{A} w_A \operatorname{Cov}_A(X_{\max}^*, \ln S_{38}^*) \;+\; \operatorname{Cov}_{\bfw}(\mu_X^*(A), \mu_S^*(A)).
+\end{equation}
+Because $\mu_X^*(A)$ decreases while $\mu_S^*(A)$ increases with $\ln A$, the between-species term is strictly negative if and only if $\operatorname{Var}_{\bfw}(\ln A) > 0$. Thus a strictly negative total covariance (equivalently $r_P < 0$) certifies mixed composition conditional on nonnegative within-species covariance $\sum_A w_A\operatorname{Cov}_A \ge 0$.
+\item \emph{(Conservative fixed-slope energy-noise identity.)} Under independent fluorescence energy reconstruction error $\delta_E = \ln(E_{\mathrm{FD}}^{\mathrm{rec}}/E_{\mathrm{true}})$ with finite variance $\sigma_E^2$, fixed-$(D_E, B)$ detrending adds $\delta X_{\max}^* = -\frac{D_E}{\ln 10}\delta_E$ and $\delta(\ln S_{38}^*) = -\frac{1}{B}\delta_E$, introducing the spurious covariance $+\frac{D_E}{B\ln 10}\sigma_E^2$. This covariance is strictly positive whenever $\sigma_E^2 > 0$, $D_E > 0$ and $B > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Any affine function of $\log_{10} E_{\mathrm{FD}}$ lies in the column space of the OLS design matrix and is annihilated by the residual projection $\bfI - \bfH$, preserving $(\hat{X}_{\max}^*, \widehat{\ln S}_{38}^*)$ up to floating-point rounding and hence leaving covariance, $r_P$, $r_S$, and $r_G$ unchanged. (2)~Follows from the law of total covariance and Chebyshev's sum inequality. (3)~Direct from $\operatorname{Cov}(-\frac{D_E}{\ln 10}\delta_E, -\frac{1}{B}\delta_E) = +\frac{D_E}{B\ln 10}\sigma_E^2$, which is strictly positive when $\sigma_E^2 > 0$, $D_E > 0$ and $B > 0$.
+\end{proof}
+
+\begin{remark}[Physical and statistical scope of hybrid invariance]\label{rem:hybrid-scope}
+The Auger water-Cherenkov signal $S_{38} = S_{\mathrm{em}} + S_\mu$ sums electromagnetic and muonic pieces whose muon fraction $f_\mu = S_\mu/S_{38}$ varies from event to event with $\Xmax$, mass $A$, and zenith angle $\theta$~\cite{Aug16b}. Rescaling only $S_\mu \mapsto R_\mu(E) S_\mu$ shifts $\ln S_{38}$ by $\ln(1 - f_\mu + R_\mu(E)f_\mu) \notin \operatorname{span}\{1, \log_{10} E_{\mathrm{FD}}\}$. Theorem~\ref{thm:hybrid}(1) therefore matches hadronic muon rescaling $R_\mu(E)$ only for a pure-muon observable $S_\mu$ or in the muon-dominated limit $f_\mu \to 1$.
+
+On the statistical side, nonnegative within-species covariance does not imply nonnegative rank correlation, and OLS residuals are not strictly exchangeable. We therefore test the covariance-sign null $\operatorname{Cov} \ge 0$ with a single $10{,}000$-draw paired bootstrap over i.i.d.\ events $(E_{\mathrm{FD},i}, X_{\max,i}, S_{38,i})$ that refits both OLS energy trends in every resample, reporting the Gaussian partial-correlation $t_P$ ($\mathrm{df} = N - 3$) as a parametric reference and $(r_S, r_G)$ strictly as descriptive rank summaries.
+\end{remark}
+
+\subsection{Discretized Linear Multi-Mass Cascade Polytope and Modeled Co-Design}\label{sec:theory-cascade}
+
+We build a discretized linear analytic extragalactic propagation surrogate over $5$ injected nuclear mass groups $A_{\mathrm{inj}} \in \{1, 4, 14, 28, 56\}$, $18$ geometrically spaced redshifts $z \in [0.004, 3.5]$, and $29$ injection energies $\log_{10}(E_{\mathrm{inj}}/\mathrm{eV}) \in [18.5, 21.3]$ ($2{,}610$ columns in flat $\Lambda\mathrm{CDM}$ with $H_0 = 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$). Continuous adiabatic, Bethe--Heitler, and GZK photo-pion losses couple to discrete nuclear photodisintegration cascades ($A \to A - \Delta A + \Delta A \cdot N$). Two analytic extragalactic background light (EBL) multipliers, baseline low-EBL ($1.0\times$) and high-EBL ($1.18\times$), bracket the Gilmore~2012~\cite{Gil12} and Dom\'inguez~2011~\cite{Dom11} far-infrared models.
+
+Across all $2{,}610$ columns, the internal energy-fraction ledger (summing surviving and daughter UHECRs, cosmogenic neutrinos, and electromagnetic cascades) obeys $\max_j E_{\mathrm{out},j}/E_{\mathrm{in},j} = 0.996016 \le 1.0$. For fixed-evolution runs, homogeneous evolution ($m = 0.0$) uses an unbroken profile $\psi(z) \equiv 1$ on $[0.004, 3.5]$. Positive evolutions ($m \in \{2.0, 3.4, 5.0\}$) follow the broken profile $\psi(z) = (1+z)^m$ for $z \le 1.5$ and $(1+1.5)^{m+1}(1+z)^{-1}$ for $z > 1.5$.
+
+\begin{theorem}[Linear Cascade Polytope, Farkas Duality, and Charnes--Cooper Rigidity Bounds]\label{thm:polytope}
+Let $\Psi \ge 0$ map reduced injection weights $q_0 \in \R_{\ge 0}^{M_0}$ to full column weights $q = \Psi q_0$, restricted to coordinates with strictly positive post-evolution luminosity coefficients ($\bfe_{\mathrm{lum}}^\top\Psi > \mathbf{0}$ entrywise), and enforce a finite total luminosity cap $\bfe_{\mathrm{lum}}^\top\Psi q_0 \le L_{\max}$ ($L_{\max} > 0$) in all linear programs.
+\begin{enumerate}
+\item Earth cosmic-ray fluxes $\bfJ_A = \bfT_A q$, total flux $\bfJ_{\mathrm{tot}} = \bfT_{\mathrm{tot}} q$, cosmogenic neutrino fluxes $\bfJ_\nu = \bfT_\nu q$, and cascade $\gamma$-ray energy density $\omega_\gamma = \mathbf{t}_\gamma^\top q$ are entrywise nonnegative linear operators on $q \ge 0$.
+\item For fixed box tolerance $\tau > 0$ and evolution matrix $\Psi$, the joint multi-messenger feasibility set
+\begin{equation}\label{eq:polytope}
+\begin{aligned}
+\cF(\tau) \;=\; \Big\{q_0 \ge 0 :\; &|\bfT_{\mathrm{tot}}\Psi q_0 - \bfJ_{\mathrm{obs}}| \le \tau\bfsigma_J,\;\; \bfT_p\Psi q_0 \le \bfw_p^{\max}\odot(\bfT_{\mathrm{tot}}\Psi q_0), \\
+&\bfT_\nu\Psi q_0 \le \bfJ_\nu^{\mathrm{cap}},\;\; \mathbf{t}_\gamma^\top\Psi q_0 \le \omega_\gamma^{\mathrm{cap}},\;\; \bfe_{\mathrm{lum}}^\top\Psi q_0 \le L_{\max}\Big\}
+\end{aligned}
+\end{equation}
+is a compact convex polytope. Whenever $\cF(\tau) = \emptyset$, LP strong duality yields an explicit Farkas infeasibility witness; the minimum $L_\infty$ box-feasibility distance $\tau_{\min} := \min\{\tau \ge 0 : \cF(\tau) \neq \emptyset\}$ is computed by a single linear program.
+\item \emph{(Domain guard and Charnes--Cooper linearization.)} Suppose $\cF(\tau)\setminus\{\mathbf{0}\} \neq \emptyset$ (guaranteed whenever $\cF(\tau) \neq \emptyset$ and $\bfJ_{\mathrm{obs}} - \tau\bfsigma_J$ has at least one strictly positive entry; if $\cF(\tau)$ is empty or equals $\{\mathbf{0}\}$, the fractional ratio is undefined and handled separately). Then every $q_0 \in \cF(\tau)\setminus\{\mathbf{0}\}$ satisfies $0 < \bfe_{\mathrm{lum}}^\top\Psi q_0 \le L_{\max}$, and the Charnes--Cooper substitution $\tilde{q} = s q_0$, $s = (\bfe_{\mathrm{lum}}^\top\Psi q_0)^{-1}$ satisfies $s \ge 1/L_{\max} > 0$ identically, turning $f(R \ge R_0) = \max_{q_0\in\cF(\tau)\setminus\{\mathbf{0}\}} (\bfe_{R\ge R_0}^\top\Psi q_0)/(\bfe_{\mathrm{lum}}^\top\Psi q_0)$ into an exact linear program with guaranteed attainment.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Entrywise positivity $\bfe_{\mathrm{lum}}^\top\Psi > \mathbf{0}$ combined with $q_0 \ge 0$ and $\bfe_{\mathrm{lum}}^\top\Psi q_0 \le L_{\max}$ makes $\cF(\tau)$ compact. Every constraint, including $(\bfT_p - \operatorname{diag}(\bfw_p^{\max})\bfT_{\mathrm{tot}})\Psi q_0 \le \mathbf{0}$, is linear in $q_0$. When $\cF(\tau)\setminus\{\mathbf{0}\} \neq \emptyset$, positivity of $\bfe_{\mathrm{lum}}^\top\Psi$ forces $0 < \bfe_{\mathrm{lum}}^\top\Psi q_0 \le L_{\max}$, so $s \ge 1/L_{\max} > 0$ holds analytically and the Charnes--Cooper LP is exact with guaranteed attainment.
+\end{proof}
+
+\begin{theorem}[Monotone Conic Contraction and Modeled Observatory Co-Design]\label{thm:codesign}
+Let $\bfx = (x_{\mathrm{FD}}, x_{\mathrm{Muon}}, x_{\mathrm{POEMMA}}, x_\nu) \in [0,1]^4$ parameterize normalized channel investment levels (baseline $\mathbf{0}$, unit-budget simplex $\Delta_4 \subset [0,1]^4$) under the modeled channel-gain benchmark at SFR $m = 3.4$, low-EBL $1.0\times$, $\tau_{\mathrm{fixed}} = 3.5$, and simultaneous $95\%$ Bonferroni ($\beta = 2.5$) baseline proton ceilings:
+\begin{itemize}
+\item Low-energy exposure ($\lgE < 19.65$): effective counts scale as $N_{\mathrm{eff}}(\bfx) = N_{\mathrm{open}}[1 + 2(x_{\mathrm{FD}} + x_{\mathrm{Muon}})]$ with systematic floor $0.05$;
+\item Trans-GZK exposure ($\lgE \ge 19.65$): effective counts scale as $N_{\mathrm{eff}}(\bfx) = N_{\mathrm{open}}(1 + 25 x_{\mathrm{POEMMA}})$ with systematic floor $0.05/\sqrt{1 + 1.5 x_{\mathrm{POEMMA}}}$;
+\item Proton-ceiling scaling: $w_p^{\max}(\bfx) = w_{p,\mathrm{base}}^{\max} \cdot g_{\mathrm{FD}}(x_{\mathrm{FD}}) \cdot g_{\mathrm{Muon}}(x_{\mathrm{Muon}})$, where $g_{\mathrm{FD}}(x_{\mathrm{FD}}) = 1 - 0.45[1 - (1 + 12 x_{\mathrm{FD}})^{-1/2}]$ acts on $\lgE \in [19.05, 19.715]$, $g_{\mathrm{Muon}}(x_{\mathrm{Muon}}) = 1 - 0.40[1 - (1 + 10 x_{\mathrm{Muon}})^{-1/2}]$ acts on $\lgE \in [18.65, 19.25]$, and $w_p^{\max}(\bfx) \equiv 1$ for $\lgE > 19.715$;
+\item Neutrino cap scaling: $J_{\nu,\mathrm{cap}}(\bfx) = J_{\nu,\mathrm{cap}}(\mathbf{0}) / (1 + 18 x_\nu)$.
+\end{itemize}
+Assuming strictly positive baseline normalizers $f_{19.3}(\mathbf{0}) > 0$, $J_{\nu,1}^{\max}(\mathbf{0}) > 0$, and $J_{\nu,0.3}^{\max}(\mathbf{0}) > 0$, define the composite cone-blindness objective
+\begin{equation}\label{eq:dcone}
+D_{\mathrm{cone}}(\bfx) \;:=\; 0.50\,\frac{f_{19.3}(\bfx)}{f_{19.3}(\mathbf{0})} \;+\; 0.25\,\frac{J_{\nu,1}^{\max}(\bfx)}{J_{\nu,1}^{\max}(\mathbf{0})} \;+\; 0.25\,\frac{J_{\nu,0.3}^{\max}(\bfx)}{J_{\nu,0.3}^{\max}(\mathbf{0})}.
+\end{equation}
+Then for any $\bfx', \bfx \in [0,1]^4$ with $\bfx' \ge \bfx$ componentwise such that $\cF(\bfx')\setminus\{\mathbf{0}\} \neq \emptyset$, one has $\cF(\bfx') \subseteq \cF(\bfx)$ and $D_{\mathrm{cone}}(\bfx') \le D_{\mathrm{cone}}(\bfx)$.
+\end{theorem}
+
+\begin{proof}
+Every uncertainty $\sigma_J(\bfx)$, proton ceiling $w_p^{\max}(\bfx)$, and neutrino cap $J_{\nu,\mathrm{cap}}(\bfx)$ is non-increasing in every coordinate of $\bfx \in [0,1]^4$. Hence $\bfx' \ge \bfx$ implies $\cF(\bfx') \subseteq \cF(\bfx)$. Because $\cF(\bfx')\setminus\{\mathbf{0}\} \neq \emptyset$ and all three normalizers are strictly positive, every term in~\eqref{eq:dcone} is well-defined and non-increasing under set contraction.
+\end{proof}
+
+Componentwise monotonicity compares investments across $[0,1]^4$, such as any positive investment against baseline $\mathbf{0}$, rather than pairs on the constant-budget simplex $\Delta_4$. Because $\bfx \mapsto D_{\mathrm{cone}}(\bfx)$ need not be convex on $\Delta_4$, we search $\Delta_4$ with a coarse $4\mathrm{D}$ grid, a $0.005$-step $(x_{\mathrm{POEMMA}}, x_\nu)$ edge sweep, and multi-scale $4\mathrm{D}$ coordinate polishing down to step $0.001$, reporting the outcome strictly as the grid-refined best allocation found.
+
+\section{Experimental Data and Calibration Boundaries}\label{sec:data}
+
+All empirical audits use verbatim public CC-BY-4.0 tables from two official Pierre Auger Observatory releases:
+\begin{enumerate}
+\item \textbf{May 2026 Pierre Auger Phase-I Fluorescence Release}~\cite{Aug26}: $58{,}453$ fluorescence events across $20$ energy bins (nineteen $0.1\,\mathrm{dex}$ bins plus the wider final bin $\lgE \in [19.60, 21.00]$ at representative energy $19.710$). The release provides official moments, $100$-bin observed $\Xmax$ histograms on $[0, 2000]\,\mathrm{g\,cm^{-2}}$, bin-by-bin double-Gaussian resolution and exponential-tail acceptance tables, $20\times 20$ systematic correlation matrices, and official $\langle \ln A \rangle$ tables for EPOS-LHC-R and Sibyll~2.3e.
+\item \textbf{Pierre Auger Observatory Open Data}~\cite{Aug24Data}: the $10\%$ public SD1500 catalog has $24{,}319$ rows, including $13{,}070$ fully efficient events with $E \ge 10^{18.5}\,\mathrm{eV}$ at calibrated cumulative exposure $\mathcal{E}_{\mathrm{cal}} = 6{,}040.84\,\mathrm{km^2\,sr\,yr}$. It also includes $1{,}622$ live hybrid FD+SD events, of which $1{,}235$ pass strict hybrid quality cuts, with $255$ raw and $253$ quality-cut events in the $[18.5, 19.0]$ ankle window.
+\end{enumerate}
+
+Four calibration boundaries set the scope of all downstream audits (with further checks in Appendix~\ref{app:calibration}):
+\begin{itemize}
+\item \emph{Working systematic covariance:} The $20\times 20$ correlation matrices in~\cite{Aug26} ($0.781\text{--}0.999$ off-diagonal) tabulate correlations of the $\Xmax$-scale systematic rather than directly identifying the $\sigma(\Xmax)$ systematic covariance. We adopt this matrix as a working systematic covariance model and bracket it with strictest rank-$1$ ($r = 1$) and diagonal ($r = 0$) regimes. Both weight-free analytical $\chi_d^2$ bounds ($Z_{\mathrm{cons}}$) and Monte Carlo orthant-calibrated significances ($Z_{\mathrm{cal}}$) are reported throughout.
+\item \emph{Hadronic templates and analytic $\beta$-uniformity:} Mean depths for EPOS-LHC-R and Sibyll~2.3e are calibrated directly to the official Auger $\langle \ln A \rangle$ tables (fit RMS $0.284$ and $0.152\,\mathrm{g\,cm^{-2}}$). Baseline species widths, slopes, floors ($\max(45,\cdot)$ for protons, $\max(16,\cdot)$ for iron with half-proton slope), and the interpolation family $\sigma_A^2(\beta)$ follow post-LHC Gumbel parametrizations~\cite{DeD13,Aug14,Evo26}. By Theorem~\ref{thm:cone}(3b), $\beta = 2.5$ gives the exact worst-case ceiling across the entire continuum $\beta \in [1.0, 2.5]$.
+\item \emph{Unrescaled Open Data primary and simultaneous Bonferroni-12 level:} Primary cascade and co-design runs use unrescaled live SD1500 counts ($13{,}070$ events $\ge 10^{18.5}\,\mathrm{eV}$). They take full double-precision unextrapolated simultaneous $95\%$ Bonferroni-corrected ($z = 2.63826$ across the $12$ bins at $\lgE \ge 18.5$) worst-case $\beta = 2.5$ proton ceilings straight from Section~\ref{sec:results-tier1}. Above $10^{19.710}\,\mathrm{eV}$ we set $w_p^{\max} \equiv 1$, and outward rounding is applied only to printed tables. This Bonferroni-12 level holds conditionally under the fixed-energy representative-energy model and does not claim simultaneous coverage for FD-to-SD bin interpolation or true finite-bin energy--mass distributions. Linear FD-to-SD center mapping below $19.710$, five-bin piecewise IceCube differential caps~\cite{Ice25}, and the $1.0\times$/$1.18\times$ EBL scalings enter as scenario-level surrogate inputs. A separate full-exposure tail check anchored to~\cite{Aug20} appears alongside.
+\item \emph{Reproducibility and fault controls:} Independent cold replays across separate machines match across all four analysis modules to $< 10^{-6}$ and pass eight fault-injection checks (Appendix~\ref{app:calibration}). Dual-simplex and interior-point HiGHS LP solves agree to $3.72 \times 10^{-8}$, and a GPU interior-point cross-check agrees to $10^{-6}$.
+\end{itemize}
+
+\section{Air-Shower Composition, Conditional Variance Sensitivity, and Hybrid Audits}\label{sec:results-airshower}
+
+\subsection{Tiers 1 and 2: Analytical Conservative Bounds and \texorpdfstring{$10$}{10}-Bin Proton Ceilings}\label{sec:results-tier1}
+
+Theorem~\ref{thm:shift-inv} holds numerically to machine precision ($< 10^{-15}$), and the solver reports an empty set whenever $V_{\mathrm{obs}} < \min_A \sigma_A^2$. On $1{,}000$ random mixtures of $56$ nuclei, Theorem~\ref{thm:cone} had $0/1{,}000$ violations and a minimum variance slack of $+40.66\,\mathrm{g^2\,cm^{-4}}$. Table~\ref{tab:pure-proton} shows the $10$-bin results for $E \ge 10^{18.7}\,\mathrm{eV}$, giving the raw orthant distance $T$, the analytical bound $Z_{\mathrm{cons}} = \Phi^{-1}(1 - P(\chi_{10}^2 \ge T^2))$, and the significance $Z_{\mathrm{cal}}$ calibrated from $20{,}000$ Monte Carlo orthant projections. Under the working correlation matrix, the estimated codimension weights sum to $1$ with atom $w_0 = 0.0120$. For $500$ Monte Carlo samples drawn on the pure-proton boundary of a single model, the null distance has median $T = 1.051$, $99$th percentile $3.380$, and maximum $4.387$. This gives $\max Z_{\mathrm{cal}} = 3.075\sigma$ with $0/500$ exceedances past $5\sigma$ (one-sided $95\%$ Clopper--Pearson bound $< 0.006$, max KKT residual $5.96 \times 10^{-7}$).
+
+\begin{table}[t!]
+\centering
+\caption{Five-model pure-proton variance-cone exclusions on May 2026 Pierre Auger data~\cite{Aug26} under working correlated systematics (IUT union minimum highlighted), rank-$1$, and diagonal covariances, plus $41$-shift detector-folded histogram deviance drops $\Delta D_{\mathrm{bin}}$ ($\lgE \ge 18.9$; zero boundary hits in all cases).}
+\label{tab:pure-proton}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Hadronic Model / Union} & \textbf{Raw $T$} & \textbf{$Z_{\mathrm{cons}}$ / $Z_{\mathrm{cal}}$} & \textbf{$T$ / $Z_{\mathrm{cons}}$ / $Z_{\mathrm{cal}}$} & \textbf{$T$ / $Z_{\mathrm{cons}}$ / $Z_{\mathrm{cal}}$} & \textbf{41-Shift $\Delta D_{\mathrm{bin}}$} \\
+ & ($\ge 18.7$) & ($\ge 18.7$) & ($\ge 19.0$) & ($\epsilon_\sigma = -5\%$, $\ge 18.7$) & ($\ge 18.9$) \\
+\midrule
+EPOS-LHC-R & $13.53$ & $\mathbf{12.10\sigma}$ / $12.68\sigma$ & $12.68$ / $\mathbf{11.60\sigma}$ / $11.99\sigma$ & $11.86$ / $\mathbf{10.31\sigma}$ / $10.96\sigma$ & $403.04$ \\
+Sibyll-2.3e & $13.57$ & $\mathbf{12.15\sigma}$ / $12.73\sigma$ & $12.72$ / $\mathbf{11.63\sigma}$ / $12.03\sigma$ & $11.90$ / $\mathbf{10.35\sigma}$ / $11.00\sigma$ & $397.93$ \\
+Sibyll-2.3d & $13.63$ & $\mathbf{12.20\sigma}$ / $12.79\sigma$ & $12.77$ / $\mathbf{11.69\sigma}$ / $12.08\sigma$ & $11.95$ / $\mathbf{10.41\sigma}$ / $11.05\sigma$ & $399.44$ \\
+EPOS-LHC & $13.36$ & $\mathbf{11.92\sigma}$ / $12.51\sigma$ & $12.54$ / $\mathbf{11.44\sigma}$ / $11.84\sigma$ & $11.70$ / $\mathbf{10.14\sigma}$ / $10.80\sigma$ & $398.22$ \\
+QGSJETII-04 & $12.44$ & $\mathbf{10.94\sigma}$ / $11.57\sigma$ & $11.73$ / $\mathbf{10.59\sigma}$ / $11.01\sigma$ & $10.85$ / $\mathbf{9.22\sigma}$ / $9.92\sigma$ & $371.65$ \\
+\midrule
+\textbf{5-Model Union (corr.\ sys., IUT)} & $\mathbf{12.44}$ & $\mathbf{10.94\sigma}$ / $\mathbf{11.57\sigma}$ & $\mathbf{11.73}$ / $\mathbf{10.59\sigma}$ / $\mathbf{11.01\sigma}$ & $\mathbf{10.85}$ / $\mathbf{9.22\sigma}$ / $\mathbf{9.92\sigma}$ & $\mathbf{371.65}$ \\
+\textbf{5-Model Union (rank-$1$, $r=1$)} & $\mathbf{12.37}$ & $\mathbf{10.86\sigma}$ / $\mathbf{11.50\sigma}$ & --- & $\mathbf{10.79}$ / $\mathbf{9.16\sigma}$ / $\mathbf{9.87\sigma}$ & --- \\
+\textbf{5-Model Union (diag., $r=0$)} & $\mathbf{18.89}$ & $\mathbf{17.72\sigma}$ / $\mathbf{18.03\sigma}$ & --- & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+At the minimum across all five models (QGSJETII-04, $T = 12.444$), the analytical upper bound is $p_{\mathrm{cons}} = 3.75 \times 10^{-28}$ ($Z_{\mathrm{cons}} = 10.94\sigma$). Under the working Gaussian covariance model, pure protons are therefore ruled out past $10\sigma$ without using Monte Carlo orthant weights, and remain excluded at $9.22\sigma$ ($9.92\sigma$ calibrated) even after a uniform $-5\%$ stretch of all shower widths.
+
+Table~\ref{tab:tenbin} evaluates Theorems~\ref{thm:cone} and~\ref{thm:tiers23}(1) as representative-energy fixed-energy scenarios across all $10$ high-energy bins ($\lgE \ge 18.747$), with displayed ceilings rounded outward to $0.1\%$. In the two lower bins ($18.547$ and $18.648$), simultaneous Bonferroni $\beta = 2.5$ ceilings are $\le 98.4\%$ ($98.3004\%$) and $100\%$.
+
+\begin{table}[t!]
+\centering
+\caption{Complete $10$-bin representative-energy proton-fraction ceilings $w_p^{\max}(E)$ on May 2026 Pierre Auger data~\cite{Aug26} (all displayed ceilings rounded outward from double precision to $0.1\%$; $\sigma_{\mathrm{obs}} \pm \sigma_{\mathrm{tot}}$ in $\mathrm{g\,cm^{-2}}$).}
+\label{tab:tenbin}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\textbf{Rep.\ $\lgE$} & $N$ & $\sigma_{\mathrm{obs}} \pm \sigma_{\mathrm{tot}}$ & \textbf{Marg.\ $z=1.96$} & \textbf{Marg.\ $z=1.96$} & \textbf{Simul.\ $95\%$ Bonf-12} & \textbf{Tier 2: Zero-Mean} \\
+ & & ($\mathrm{g\,cm^{-2}}$) & ($\beta=1.65$, nom/$-5\%$) & ($\beta=2.5$, nom/$-5\%$) & ($z=2.638$, $\beta=2.5$) & ($\forall\bfmu\in\R^{56}$, $z=1.96$) \\
+\midrule
+$18.747$ & $961$ & $45.3 \pm 2.50$ & $\le 29.2\%$ / $35.7\%$ & $\le 37.9\%$ / $46.3\%$ & $\mathbf{\le 44.1\%}$ & $\le 64.7\%$ \\
+$18.847$ & $752$ & $44.4 \pm 2.61$ & $\le 27.8\%$ / $33.6\%$ & $\le 36.1\%$ / $43.8\%$ & $\mathbf{\le 42.2\%}$ & --- \\
+$18.950$ & $554$ & $38.5 \pm 2.78$ & $\le 17.2\%$ / $19.7\%$ & $\le 22.2\%$ / $26.0\%$ & $\mathbf{\le 26.3\%}$ & $\le 46.8\%$ \\
+$19.047$ & $449$ & $42.6 \pm 3.09$ & $\le 26.2\%$ / $31.5\%$ & $\le 34.2\%$ / $41.4\%$ & $\mathbf{\le 41.3\%}$ & --- \\
+$\mathbf{19.147}$ & $\mathbf{317}$ & $\mathbf{32.9 \pm 2.95}$ & $\le 11.0\%$ / $12.3\%$ & $\le 13.7\%$ / $15.8\%$ & $\mathbf{\le 16.7\%}$ & $\le 33.5\%$ \\
+$19.248$ & $183$ & $42.7 \pm 4.88$ & $\le 38.1\%$ / $49.8\%$ & $\le 48.6\%$ / $61.7\%$ & $\mathbf{\le 66.9\%}$ & --- \\
+$19.347$ & $163$ & $36.5 \pm 4.33$ & $\le 19.5\%$ / $22.6\%$ & $\le 25.5\%$ / $30.1\%$ & $\mathbf{\le 33.2\%}$ & $\le 51.5\%$ \\
+$19.445$ & $100$ & $37.2 \pm 5.32$ & $\le 24.9\%$ / $29.7\%$ & $\le 32.6\%$ / $39.4\%$ & $\mathbf{\le 45.4\%}$ & --- \\
+$19.549$ & $53$ & $36.2 \pm 6.57$ & $\le 28.9\%$ / $35.4\%$ & $\le 37.8\%$ / $46.3\%$ & $\mathbf{\le 57.4\%}$ & $\le 65.3\%$ \\
+$\mathbf{19.710}$ ($[19.60,21.00]$) & $\mathbf{55}$ & $\mathbf{29.0 \pm 4.35}$ & $\le 10.3\%$ / $11.5\%$ & $\le 12.9\%$ / $14.8\%$ & $\mathbf{\le 17.3\%}$ & $\le 32.4\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Neighboring bins around $19.147$ ($19.047$ and $19.248$) show larger observed widths ($42.6$ and $42.7\,\mathrm{g\,cm^{-2}}$) and therefore looser ceilings ($\le 41.3\%$ and $\le 66.9\%$ simultaneous Bonferroni $\beta = 2.5$). In Section~\ref{sec:results-cascade}, the cascade solver receives the full double-precision $12$-bin simultaneous $95\%$ Bonferroni worst-case $\beta = 2.5$ column directly, which accounts for simultaneous multiplicity across all $12$ constrained representative-energy bins under the fixed-energy model.
+
+\subsection{\texorpdfstring{$41$}{41}-Shift Detector-Folded Histogram Audit and Tier-3 Sensitivity}\label{sec:results-hist}
+
+We solve the convex programs of Theorem~\ref{thm:hist-cone} identically at all $41$ discrete shifts $\Delta X_b \in \{-80, -76, \dots, +80\}\,\mathrm{g\,cm^{-2}}$ for both pure protons and the $9$-mass mixture across the $8$ high-energy bins ($\lgE \ge 18.9$). A batched $9\times 9$ primal-dual interior-point Newton solver reaches strict interior optima in every bin for all five models, with zero boundary hits and live max KKT gap $< 10^{-12}$. Live deviance drops span $\Delta D_{\mathrm{bin}} = 371.65\text{--}403.04$: $371.65$ for QGSJETII-04, $397.93$ for Sibyll-2.3e, $398.22$ for EPOS-LHC, $399.44$ for Sibyll-2.3d, and $403.04$ for EPOS-LHC-R.
+
+To stress-test this statistic against a randomized-prior discrete-shift null, we ran $100$ deterministic trials ($20$ per model cycling across the $5$ generators). Each trial drew uniform on-grid true shifts on $[-80, +80]\,\mathrm{g\,cm^{-2}}$ using a fixed-seed inverse-CDF categorical sampler reproducible to $< 10^{-6}$ across tested hardware, and applied the exact same all-$41$-shift solver and unclipped bin sum (MC max KKT gap $6.15 \times 10^{-7}$; all-$41$-shift max KKT gap $9.40 \times 10^{-7}$). The stress-test distribution has median $15.50$, $95$th percentile $25.15$, $99$th percentile $29.93$, and maximum $30.82$ ($\sqrt{\Delta D_{\mathrm{bin}}} = 5.55$), giving $0/100$ exceedances ($0/20$ per model). Deterministic model cycling with uniform on-grid shifts is a randomized-prior stress test rather than an exchangeable draw from an arbitrary fixed-nuisance composite null, so we report $0/100$ strictly as a stress-test count rather than a formal composite-null $p$-value; even so, live $\Delta D_{\mathrm{bin}} \ge 371.65$ exceeds the stress-test maximum by a factor of $12.1$.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_variance_cone_and_hybrid.pdf}
+\caption{Shift-immune variance-cone measurements and public hybrid correlation tests. \textbf{(a)}~Observed May 2026 Pierre Auger shower-depth widths $\sigma(\Xmax) \pm \sigma_{\mathrm{tot}}$~\cite{Aug26} compared against all five post-LHC pure-proton generator curves and the Tier-3 first-interaction exponential floor $\lamp = m_{\mathrm{air}}/\sigma_{p\text{-air}}^{\mathrm{ref}}$ (Theorem~\ref{thm:tiers23}). \textbf{(b)}~Surface-signal-invariant OLS-detrended hybrid $(\hat{X}_{\max}^*, \widehat{\ln S}_{38}^*)$ Pearson correlations ($95\%$ paired-refit bootstrap CIs) and descriptive Spearman $r_S$ values across energy bands and quality cuts on $10\%$ public Auger hybrid data~\cite{Aug24Data} (Theorem~\ref{thm:hybrid}).}
+\label{fig:var-hybrid}
+\end{figure}
+
+For Tier~3 (Theorem~\ref{thm:tiers23}(2)), Figure~\ref{fig:var-hybrid}(a) compares live May 2026 Auger $\sigma(\Xmax)$ against an assumed cross-section sensitivity curve $\sigma_{p\text{-air}}^{\mathrm{ref}}(E) = 530 + 32\max(0, \lgE - 18.24)\,\mathrm{mb}$ anchored near Auger's $57\,\mathrm{TeV}$ measurement~\cite{Aug12}. Its $530\,\mathrm{mb}$ anchor sits above Auger's $505\,\mathrm{mb}$ central value within systematic uncertainty, and~\cite{Aug12} did not establish a high-energy upper envelope or unitarity bound. This curve gives $559.0\,\mathrm{mb}$ at $10^{19.15}\,\mathrm{eV}$ and $577.0\,\mathrm{mb}$ at $10^{19.71}\,\mathrm{eV}$.
+
+To keep pure protons viable at $\rho_{\mathrm{atm}} = 0.05$, the cross section must satisfy $\sigp \ge 621.6\,\mathrm{mb}$ ($730.9\,\mathrm{mb}$ central) at $10^{19.15}\,\mathrm{eV}$ and $\ge 641.0\,\mathrm{mb}$ ($829.2\,\mathrm{mb}$ central) at $10^{19.71}\,\mathrm{eV}$. At these two energies, the outward-rounded conditional ceilings are $w_p^{\max} \le 80.9\text{--}81.1\%$ for all $\sigma_{\Delta X} \ge 0$ and $\le 68.5\text{--}69.1\%$ for $\sigma_{\Delta X} \ge 20\,\mathrm{g\,cm^{-2}}$. Table~\ref{tab:tier3} lists both analytical $Z_{\mathrm{cons}}$ and Monte Carlo $Z_{\mathrm{cal}}$ across $\rho_{\mathrm{atm}} \in [0, 0.45]$. At representative energy $10^{19.71}\,\mathrm{eV}$ with $\sigma_{\Delta X} \ge 0$, the single-bin marginal-endpoint cross-section conflict disappears at $\rho_{\mathrm{crit}} = 0.438$, while the $10$-bin test keeps $T = 2.47$ ($Z_{\mathrm{cal}} = 0.93\sigma$) at $\rho_{\mathrm{atm}} = 0.45$.
+
+\begin{table}[t!]
+\centering
+\caption{Tier-3 conditional $10$-bin pure-proton exclusions ($\lgE \ge 18.7$) across correlation caps $\rho_{\mathrm{atm}} \in [0, 0.45]$ against the assumed cross-section sensitivity curve anchored at $530\,\mathrm{mb}$ (Theorem~\ref{thm:tiers23}(2)).}
+\label{tab:tier3}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\textbf{Cap $\rho_{\mathrm{atm}}$} & \textbf{All $\sigma_{\Delta X}\ge 0$: $T$ / $Z_{\mathrm{cons}}$ / $Z_{\mathrm{cal}}$} & \textbf{Rank-$1$ $Z_{\mathrm{cal}}$} & \textbf{$\sigma_{\Delta X}\ge 20$: $T$ / $Z_{\mathrm{cons}}$ / $Z_{\mathrm{cal}}$} & \textbf{Rank-$1$ $Z_{\mathrm{cal}}$} \\
+ & (corr.\ sys.) & ($\sigma_{\Delta X}\ge 0$) & (corr.\ sys.) & ($\sigma_{\Delta X}\ge 20$) \\
+\midrule
+$0.00$ & $4.29$ / $\mathbf{1.65\sigma}$ / $2.96\sigma$ & $2.95\sigma$ & $6.32$ / $\mathbf{4.14\sigma}$ / $5.16\sigma$ & $5.14\sigma$ \\
+$0.05$ & $4.26$ / $\mathbf{1.62\sigma}$ / $2.94\sigma$ & $2.93\sigma$ & $5.89$ / $\mathbf{3.63\sigma}$ / $4.70\sigma$ & $4.68\sigma$ \\
+$0.15$ & $4.08$ / $\mathbf{1.38\sigma}$ / $2.73\sigma$ & $2.72\sigma$ & $5.02$ / $\mathbf{2.58\sigma}$ / $3.77\sigma$ & $3.75\sigma$ \\
+$0.25$ & $3.71$ / $\mathbf{0.89\sigma}$ / $2.32\sigma$ & $2.32\sigma$ & $4.15$ / $\mathbf{1.48\sigma}$ / $2.81\sigma$ & $2.80\sigma$ \\
+$0.35$ & $3.17$ / $\mathbf{0.16\sigma}$ / $1.73\sigma$ & $1.72\sigma$ & $3.30$ / $\mathbf{0.34\sigma}$ / $1.87\sigma$ & $1.86\sigma$ \\
+$0.45$ & $2.47$ / $\mathbf{-0.87\sigma}$ / $0.93\sigma$ & $0.93\sigma$ & $2.47$ / $\mathbf{-0.86\sigma}$ / $0.93\sigma$ & $0.93\sigma$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Mean-Only Twins and Live Hybrid Paired-Refit Bootstrap Audit}\label{sec:results-hybrid}
+
+Theorem~\ref{thm:twins} produces exact zero-residual ($|\Delta\langle\Xmax\rangle| = 0.00$) mean-only twins across $p \leftrightarrow \mathrm{He}$ ($\Delta X_{\mathrm{had}} = +33.41\,\mathrm{g\,cm^{-2}}$, $\sigma = 61.5$ vs.\ $46.32$), $\mathrm{He} \leftrightarrow \mathrm{N}$ ($+30.19$, $46.32$ vs.\ $32.89$), $\mathrm{N} \leftrightarrow \mathrm{Fe}$ ($+33.41$, $32.89$ vs.\ $22.80$), and $p \leftrightarrow \mathrm{N}$ ($+63.60$, $61.5$ vs.\ $32.89$).
+
+To test Theorem~\ref{thm:hybrid}, we inject simultaneous affine depth shifts $\Delta X_{\mathrm{had}}(E) = +42 - 15\log_{10}(E/E_0)$ and power-law total surface-signal rescalings $R_S(E) = 1.60(E/E_0)^{0.18}$, which change OLS-detrended $r_P$ by $< 10^{-15}$ and leave $r_S$ and $r_G$ unchanged at $0.00$. On the ankle sample ($N = 255$), a smooth quadratic depth shift and curved signal change move $(r_P, r_S, r_G)$ from $(-0.1188, -0.1439, -0.1181)$ only to $(-0.1190, -0.1439, -0.1181)$. A sharp $+20\,\mathrm{g\,cm^{-2}}$ / $+22\%$ step at $10^{18.7}\,\mathrm{eV}$ shifts the values to $(-0.0717, -0.0667, -0.0394)$, at the edge of the affine invariance class. In a $500$-trial pure-species mock forward simulation ($8\%$ FD energy resolution), the null median is positive ($+0.0878$ at $N=255$, $+0.0834$ at $N=1{,}000$), as Theorem~\ref{thm:hybrid}(3) predicts, with $0/500$ exceedances below $r = 0$ at $3\sigma$ or $5\sigma$.
+
+Table~\ref{tab:hybrid} and Figure~\ref{fig:var-hybrid}(b) summarize the $10{,}000$-draw paired-refit bootstrap audit of the covariance-sign null ($\sum_A w_A\operatorname{Cov}_A \ge 0$) on live $10\%$ public Auger hybrid data~\cite{Aug24Data}.
+
+\begin{table}[t!]
+\centering
+\caption{Live $10\%$ public Pierre Auger hybrid $(\hat{X}_{\max}^*, \widehat{\ln S}_{38}^*)$ paired-refit bootstrap audit ($10{,}000$ draws refitting both OLS trends per resample) across seven energy bands and quality cuts~\cite{Aug24Data}.}
+\label{tab:hybrid}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Hybrid Energy Band} & $N$ & \textbf{Paired-Refit $\widehat{\operatorname{Cov}}$} & \textbf{Paired-Refit $r_P$ ($95\%$ CI)} & \textbf{Descriptive Ranks} \\
+ & & ($95\%$ CI; $p_{\mathrm{boot}}$) & \& Gaussian Ref.\ $t_{N-3}$ ($p_t$) & ($r_S$, $r_G$) \\
+\midrule
+Sub-ankle $[18.0, 18.5)$ & $967$ & $-0.542$ ($[-1.346, +0.250]$; $0.0907$) & $-0.0447$ ($[-0.1120, +0.0204]$); $t_{964}=-1.39$ ($0.082$) & $-0.0659$, $-0.0745$ \\
+\textbf{Ankle $[18.5, 19.0]$} & $\mathbf{255}$ & $\mathbf{-0.863}$ ($[-1.856, +0.239]$; $\mathbf{0.0581}$) & $\mathbf{-0.1188}$ ($[-0.2656, +0.0316]$); $t_{252}=-1.90$ ($0.029$) & $-0.1439$, $-0.1181$ \\
+Ankle QC ($\theta\le 60^\circ, \sigma_X\le 40$) & $253$ & $-0.840$ ($[-1.831, +0.257]$; $0.0619$) & $-0.1165$ ($[-0.2657, +0.0347]$); $t_{250}=-1.85$ ($0.032$) & $-0.1401$, $-0.1032$ \\
+High-$E$ $[18.5, 20.0]$ & $310$ & $-0.655$ ($[-1.518, +0.297]$; $0.0824$) & $-0.0938$ ($[-0.2269, +0.0403]$); $t_{307}=-1.65$ ($0.050$) & $-0.1125$, $-0.1032$ \\
+High-$E$ QC $[18.5, 20.0]$ & $308$ & $-0.636$ ($[-1.515, +0.321]$; $0.0858$) & $-0.0918$ ($[-0.2262, +0.0431]$); $t_{305}=-1.61$ ($0.054$) & $-0.1091$, $-0.1039$ \\
+Full hybrid $[18.0, 20.0]$ & $1{,}277$ & $-0.614$ ($[-1.259, +0.048]$; $0.0347$) & $-0.0563$ ($[-0.1162, +0.0042]$); $t_{1274}=-2.01$ ($0.022$) & $-0.0827$, $-0.0768$ \\
+\textbf{Full QC $[18.0, 20.0]$} & $\mathbf{1{,}235}$ & $\mathbf{-0.641}$ ($[-1.293, -0.016]$; $\mathbf{0.0231}$) & $\mathbf{-0.0596}$ ($[-0.1211, -0.0014]$); $t_{1232}=-2.09$ ($0.018$) & $-0.0849$, $-0.0713$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Every band gives negative covariance and correlation point estimates. The public ankle Gideon--Hollister value $r_G = -0.1181 \pm 0.0534$ agrees with Auger's full-exposure ankle measurement $r_G = -0.125 \pm 0.024$~\cite{Aug16b}. Even so, statistical evidence on this $10\%$ public release alone is borderline. The ankle $95\%$ paired-refit CI crosses zero ($p_{\mathrm{boot}} = 0.0581$). Although the Full-QC $95\%$ CI upper endpoints ($-0.016$ and $-0.0014$) sit just below zero ($p_{\mathrm{boot}} = 0.0231$), they lie within Monte Carlo jitter of zero: larger independent resamples can cross $+0.001\text{--}+0.014$, and neither survives Bonferroni adjustment across the $7$ overlapping bands ($p \approx 0.13\text{--}0.16$). Across a fixed-slope sweep $D_E \in [50, 66]\,\mathrm{g\,cm^{-2}}$, $B \in [0.98, 1.08]$ on Ankle QC ($N=253$), all point estimates stay strictly negative ($r_P \in [-0.1251, -0.1050]$, $r_S \in [-0.1420, -0.1229]$, $r_G \in [-0.0952, -0.0873]$).
+
+\section{Nonparametric Extragalactic Cascade Polytope and Observatory Co-Design}\label{sec:results-cascade}
+
+Whenever composition bounds are active, every cascade linear program enforces $\bfT_p\Psi q_0 \le \bfw_p^{\max}\odot(\bfT_{\mathrm{tot}}\Psi q_0)$ with full double-precision $w_p^{\max}$, along with the luminosity cap $\bfe_{\mathrm{lum}}^\top\Psi q_0 \le L_{\max} = 10^6$ over strictly positive luminosity weights. Dual-simplex and interior-point HiGHS solves match to $3.72 \times 10^{-8}$, with explicit separation of primal infeasibility from non-optimal termination, Charnes--Cooper scale $s_{\min} = 3.664 \times 10^{-3} \ge 1/L_{\max} > 0$, internal energy ledger $\max E_{\mathrm{out}}/E_{\mathrm{in}} = 0.996016 \le 1.0$, and $0/20$ exceedances above $\tau = 5$ on $20$ same-operator multi-mass synthetic controls (median $\tau = 0.402$, max $0.941$).
+
+\subsection{Spectrum-Only Blindness and Multi-Messenger Box Distances (Theorem~\texorpdfstring{\ref{thm:polytope}}{2.9})}\label{sec:results-m3a}
+
+With only the unrescaled live SD1500 spectrum, arbitrary $Q_p(E_{\mathrm{inj}}, z) \ge 0$ attains exact box distance $\tau = 0.00$ (spectrum-only blindness). Once fixed evolution $\psi(z)$, five-bin piecewise IceCube differential caps~\cite{Ice25}, and Fermi-LAT diffuse $\gamma$-ray cascade caps~\cite{Ack15} are added (still with zero $\Xmax$ input), the resulting box distances appear in Table~\ref{tab:gzk} and Figure~\ref{fig:cascade}(a), next to separate fixed-tolerance ($\tau_{\mathrm{fixed}} = 3.0$) minimum $1\,\mathrm{EeV}$ neutrino fluxes.
+
+\begin{table}[t!]
+\centering
+\caption{Zero-$\Xmax$ pure-proton $L_\infty$ box distances $\tau_{\min}$ under low-EBL ($1.0\times$) and scenario-level IceCube~\cite{Ice25} and Fermi-LAT~\cite{Ack15} caps, plus separate fixed-tolerance ($\tau_{\mathrm{fixed}} = 3.0$) minimum $1\,\mathrm{EeV}$ neutrino fluxes $E^2\Phi_\nu$ in $\mathrm{GeV\,cm^{-2}\,s^{-1}\,sr^{-1}}$ (fraction of IceCube cap in parentheses).}
+\label{tab:gzk}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Evolution $\psi(z)$ (Pure Proton, Zero $\Xmax$)} & \textbf{Live SD1500} & \textbf{Sep.\ $\tau_{\mathrm{fixed}}=3.0$ Min} & \textbf{$15$-pt $\pm 14\%$ $E$-Scale} & \textbf{Full-Exp.\ Tail} \\
+ & Spec $\tau$ / \textbf{Joint $\tau_{\min}$} & $E^2\Phi_\nu(1\,\mathrm{EeV})$ & \textbf{Joint $\tau_{\min}$ Range} & \textbf{Joint $\tau_{\min}$} (vs.\ IceCube) \\
+\midrule
+$m = 0.0$ (Homogeneous, unbroken) & $0.68$ / $\mathbf{0.68}$ & $1.40\times 10^{-9}$ ($0.14\times$) & --- & $\mathbf{0.77}$ ($0.18\times$) \\
+$m = 2.0$ (Moderate, $z_{\mathrm{break}}=1.5$) & $0.80$ / $\mathbf{0.81}$ & $2.97\times 10^{-9}$ ($0.30\times$) & --- & $\mathbf{0.98}$ ($0.47\times$) \\
+$m = 3.4$ (SFR, $z_{\mathrm{break}}=1.5$) & $0.82$ / $\mathbf{2.56}$ & $6.46\times 10^{-9}$ ($0.65\times$) & $0.82\text{--}4.42$ & $\mathbf{4.84}$ ($1.14\times$) \\
+$\mathbf{m = 5.0}$ \textbf{(AGN/QSO, $z_{\mathrm{break}}=1.5$)} & $0.81$ / $\mathbf{9.50}$ & $\mathbf{1.86\times 10^{-8}}$ ($\mathbf{1.86\times}$) & $\mathbf{8.08\text{--}10.49}$ & $\mathbf{13.45}$ ($\mathbf{3.59\times}$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Even on pure unrescaled $10\%$ Open Data with zero $\Xmax$ input, strong AGN/quasar evolution ($m = 5.0$) gives $\tau_{\min} = 9.50$. Across all $15$ energy-scale shifts in $[-14\%, +14\%]$, this stays in $8.08\text{--}10.49$, and separate $\tau_{\mathrm{fixed}} = 3.0$ minima reach $1.86\times$ the IceCube cap and $1.28\times$ the Fermi-LAT cap. Star-formation evolution ($m = 3.4$) spans $\tau_{\min} = 0.82\text{--}4.42$ across $\pm 14\%$ energy-scale shifts and reaches $4.84$ under full-exposure tail scaling. By contrast, $m \le 2$ pure-proton sources remain fully feasible ($\tau_{\min} = 0.68\text{--}0.81$).
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_cascade_polytope.pdf}
+\caption{Nonparametric extragalactic cascade polytope bounds (Theorem~\ref{thm:polytope}). \textbf{(a)}~Zero-$\Xmax$ pure-proton minimum $L_\infty$ box distance $\tau_{\min}$ versus source evolution index $m$ on unrescaled Open Data and under full-exposure tail scaling~\cite{Aug20}, compared against spectrum-only fits. \textbf{(b)}~Charnes--Cooper high-rigidity luminosity ceiling $f(R \ge 10^{19.3}\,\mathrm{V})$ for unbroken homogeneous ($m = 0.0$, $\tau_{\mathrm{fixed}} = 3.5$) multi-mass sources across low-EBL~\cite{Gil12} and high-EBL~\cite{Dom11} models, showing the sharp drop once shift-immune proton ceilings are imposed.}
+\label{fig:cascade}
+\end{figure}
+
+\subsection{Simultaneous Bonferroni \texorpdfstring{$\beta = 2.5$}{beta = 2.5} Rigidity Pinch and Neutrino Envelopes (Theorem~\texorpdfstring{\ref{thm:polytope}}{2.9})}\label{sec:results-m3b}
+
+Above $\lgE = 19.710$, we remove all unmeasured proton-fraction extrapolation by setting $w_p^{\max} \equiv 1$ for $E > 10^{19.710}\,\mathrm{eV}$ and mapping FD representative-energy ceilings linearly onto SD1500 bin centers below $19.710$. Imposing the simultaneous $95\%$ Bonferroni-12 ($z = 2.63826$) worst-case $\beta = 2.5$ proton ceiling (displayed ceilings rounded outward to $0.1\%$) produces three nonparametric bounds:
+\begin{itemize}
+\item \emph{Minimum rigidity cutoff scan (unrestricted redshift distribution, $\tau \le 5.0$):} Over the $0.2\,\mathrm{dex}$ rigidity grid, the lowest passing cutoff is $\log_{10}(R_{\max}/\mathrm{V}) = 18.2$ on unrescaled live SD1500 data and $18.4$ under full-exposure tail sensitivity for both low-EBL ($1.0\times$) and high-EBL ($1.18\times$).
+\item \emph{Rigidity pinch (unbroken homogeneous $m = 0.0$, $\tau_{\mathrm{fixed}} = 3.5$; Figure~\ref{fig:cascade}(b)):} Homogeneous multi-mass injection fits live SD1500 at joint $\tau_{\min} = 0.16$ ($0.1574$ low-EBL, $0.1521$ high-EBL). At $\tau_{\mathrm{fixed}} = 3.5$, secondary-proton photodisintegration feedback creates a strong pinch. On unrescaled live SD1500 data without $w_p^{\max}(E)$, up to $97.7\%$ (low-EBL) or $97.9\%$ (high-EBL) of injection luminosity can lie at $R \ge 10^{19.3}\,\mathrm{V}$. Enforcing simultaneous $95\%$ Bonferroni $\beta = 2.5$ ceilings lowers this to $\le 75.0\%$ (low-EBL) and $\le 73.1\%$ (high-EBL), and to $\le 66.6\%$ and $\le 64.2\%$ at $R \ge 10^{19.6}\,\mathrm{V}$. Marginal $z = 1.96$ sensitivities give $\le 71.4\%$ and $\le 69.2\%$ at $\beta = 2.5$, and $\le 67.4\%$ and $\le 65.0\%$ at $\beta = 1.65$. Under full-exposure tail sensitivity~\cite{Aug20}, the ceiling drops by a factor of $1.81\text{--}1.91\times$, from $93.8\%$ / $94.0\%$ down to $\le 51.8\%$ (low-EBL) and $\le 49.3\%$ (high-EBL), and to $\le 44.4\%$ and $\le 41.8\%$ above $10^{19.6}\,\mathrm{V}$. At marginal $z = 1.96$, the full-exposure ceilings are $\le 47.7\%$ and $\le 45.1\%$ at $\beta = 2.5$, and $\le 44.2\%$ and $\le 41.6\%$ at $\beta = 1.65$.
+\item \emph{Nonparametric cosmogenic neutrino envelopes (unrescaled live SD1500, simultaneous $95\%$ Bonf-12 $\beta = 2.5$, $\tau_{\mathrm{fixed}} = 3.5$):} Across all feasible multi-mass histories, the flux $E^2\Phi_\nu$ in $\mathrm{GeV\,cm^{-2}\,s^{-1}\,sr^{-1}}$ (compare the parametric cosmogenic floor~\cite{Ber24}) spans $[9.32\times 10^{-14},\, 2.31\times 10^{-9}]$ at $0.3\,\mathrm{EeV}$ and $[5.88\times 10^{-16},\, 1.63\times 10^{-9}]$ at $1.0\,\mathrm{EeV}$ for low-EBL $m = 0.0$. For high-EBL, the ranges are $[1.22\times 10^{-13},\, 2.71\times 10^{-9}]$ and $[7.71\times 10^{-16},\, 1.75\times 10^{-9}]$. Under broken SFR evolution ($m = 3.4$, $z_{\mathrm{break}} = 1.5$), the envelopes widen to $[1.09\times 10^{-13},\, 1.03\times 10^{-8}]$ ($0.3\,\mathrm{EeV}$) and $[6.74\times 10^{-16},\, 1.00\times 10^{-8}]$ ($1.0\,\mathrm{EeV}$) for low-EBL, and $[1.43\times 10^{-13},\, 1.18\times 10^{-8}]$ and $[8.52\times 10^{-16},\, 1.00\times 10^{-8}]$ for high-EBL.
+\end{itemize}
+
+\subsection{Modeled Multi-Messenger Observatory Co-Design (Theorem~\texorpdfstring{\ref{thm:codesign}}{2.10})}\label{sec:results-codesign}
+
+To test observatory allocation under the same nonparametric constraints, we evaluate $D_{\mathrm{cone}}(\bfx)$ from Theorem~\ref{thm:codesign} ($0.50/0.25/0.25$ weights) on unrescaled live SD1500 data with simultaneous $95\%$ Bonferroni-12 $\beta = 2.5$ unextrapolated $w_p^{\max}$, under broken SFR evolution ($m = 3.4$, $z_{\mathrm{break}} = 1.5$, post-break $-1.0$), low-EBL ($1.0\times$), and $\tau_{\mathrm{fixed}} = 3.5$. Stronger high-$z$ photodisintegration under SFR lowers the baseline rigidity ceiling from $75.0\%$ at $m = 0.0$ to $65.57\%$. We search the budget simplex via a coarse $4\mathrm{D}$ grid, a $0.005$-step $(x_{\mathrm{POEMMA}}, x_\nu)$ edge sweep, and $0.001$-step coordinate polishing (Table~\ref{tab:codesign} and Figure~\ref{fig:codesign}).
+
+\begin{table}[t!]
+\centering
+\caption{Modeled four-channel multi-messenger observatory co-design benchmark (Theorem~\ref{thm:codesign}: SFR $m = 3.4$, low-EBL $1.0\times$, $\tau_{\mathrm{fixed}} = 3.5$, simultaneous Bonferroni $\beta = 2.5$). Neutrino fluxes $E^2\Phi_\nu$ in $\mathrm{GeV\,cm^{-2}\,s^{-1}\,sr^{-1}}$.}
+\label{tab:codesign}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+\textbf{Allocation Strategy} & $(x_{\mathrm{FD}}, x_{\mathrm{Muon}}, x_{\mathrm{POEMMA}}, x_\nu)$ & \textbf{Max $f_{19.3}$} & \textbf{Max $\Phi_\nu(0.3)$} & \textbf{Max $\Phi_\nu(1.0)$} & \textbf{$D_{\mathrm{cone}}$} & \textbf{Cut vs.\ Base} \\
+\midrule
+Baseline (Current 2026) & $(0.000, 0.000, 0.000, 0.000)$ & $65.57\%$ & $1.03\times 10^{-8}$ & $1.00\times 10^{-8}$ & $1.00000$ & $0.0\%$ \\
+Classical Fisher Proxy~\cite{Oli21} & $(0.000, 0.000, 1.000, 0.000)$ & $60.84\%$ & $1.03\times 10^{-8}$ & $9.29\times 10^{-9}$ & $0.94537$ & $5.5\%$ \\
+AugerPrime-FD Only~\cite{Aug16a} & $(1.000, 0.000, 0.000, 0.000)$ & $61.64\%$ & $8.54\times 10^{-9}$ & $7.46\times 10^{-9}$ & $0.86388$ & $13.6\%$ \\
+Uniform Equal-Split & $(0.250, 0.250, 0.250, 0.250)$ & $50.96\%$ & $2.55\times 10^{-9}$ & $1.82\times 10^{-9}$ & $0.49586$ & $50.4\%$ \\
+IceCube-Gen2/GRAND Only~\cite{Aar21,Alv20} & $(0.000, 0.000, 0.000, 1.000)$ & $39.86\%$ & $7.37\times 10^{-10}$ & $5.26\times 10^{-10}$ & $0.33497$ & $66.5\%$ \\
+\textbf{Grid-Refined Best ($\bfx^*$)} & $\mathbf{(0.000, 0.000, 0.009, 0.991)}$ & $\mathbf{39.77\%}$ & $\mathbf{7.43\times 10^{-10}}$ & $\mathbf{5.31\times 10^{-10}}$ & $\mathbf{0.33461}$ & $\mathbf{66.5\%}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_observatory_codesign.pdf}
+\caption{Four-channel observatory design benchmark (Theorem~\ref{thm:codesign}; SFR $m = 3.4$, low-EBL $1.0\times$, $\tau_{\mathrm{fixed}} = 3.5$, simultaneous Bonferroni $\beta = 2.5$). Next-generation neutrino detectors lower composite blindness $D_{\mathrm{cone}}$ by $66.5\%$ below 2026 levels ($64.6\%$ below the Fisher proxy and $32.5\%$ below equal splitting).}
+\label{fig:codesign}
+\end{figure}
+
+Every row of Table~\ref{tab:codesign} matches
+\[
+D_{\mathrm{cone}} \;=\; 0.50\,(f / 0.65568) \;+\; 0.25\,(J_{\nu,1} / 1.0000\times 10^{-8}) \;+\; 0.25\,(J_{\nu,0.3} / 1.0297\times 10^{-8})
+\]
+to five significant figures. A classical Fisher proxy aimed at the trans-GZK spectrum ($D_{\mathrm{cone}} = 0.94537$) hardly changes the cosmogenic neutrino bounds.
+
+The grid optimum $(0.000, 0.000, 0.009, 0.991)$ cuts composite blindness by $66.5\%$ below baseline, $64.6\%$ below the Fisher proxy, and $32.5\%$ below equal splitting. With the full budget on neutrinos, $(0.000, 0.000, 0.000, 1.000)$ already attains $D_{\mathrm{cone}} = 0.33497$ ($66.5\%$ reduction, $0.00036$ above $\bfx^*$), leaving only $0.9\%$ for POEMMA.
+
+\section{Methodological Scope and Limitations}\label{sec:scope}
+
+The Tier-1 and Tier-2 ceilings are fixed-energy scenarios evaluated at representative bin energies. They rely on the width parametrization across the five hadronic models (uniform in $\beta \in [1.0, 2.5]$ and checked at $\epsilon_\sigma = -5\%$) and on the working systematic covariance matrix, bracketed by analytical $\chi_{10}^2$ bounds alongside rank-$1$ and diagonal covariances. Tier-3 significances depend on the assumed cross-section curve, $\rho_{\mathrm{atm}}$, and $\sigma_{\Delta X,\min}$. For Theorem~\ref{thm:hist-cone}, the $0/100$ count is a stress test with randomized shifts rather than an exchangeable composite-null $p$-value.
+
+The hybrid tests use the $10\%$ public Auger Open Data ($N=255$ at the ankle, $N=1{,}235$ after full quality cuts). Exact OLS invariance holds for rescaling the total surface signal $S_{38} \mapsto R_S(E) S_{38}$, not for rescaling only the muon piece of mixed EM+muon signals, and on the $10\%$ subset alone the paired bootstrap gives borderline significance. In Section~\ref{sec:results-cascade}, propagation uses a discretized linear CMB+EBL cascade model, linear mapping between FD and SD bin centers, and piecewise IceCube limits in five bins, so the reported numbers are $L_\infty$ box distances rather than full-likelihood confidence intervals. The design optimum $(0.000, 0.000, 0.009, 0.991)$ holds under the stated SFR $m = 3.4$, low-EBL $1.0\times$, $\tau_{\mathrm{fixed}} = 3.5$, simultaneous Bonferroni $\beta = 2.5$, $0.50/0.25/0.25$ objective and channel gains.
+
+\section{Discussion}\label{sec:discussion}
+
+The May 2026 Pierre Auger fluorescence data exclude pure protons past $10.9\sigma$ across all five post-LHC generators via analytical $\chi_{10}^2$ bounds without assuming any hadronic depth offset, and feeding the simultaneous $95\%$ Bonferroni ceilings ($\beta = 2.5$, double precision) into linear cascade polytopes cuts the high-rigidity luminosity ceiling while showing that next-generation neutrino detectors provide the largest reduction in blindness. Four questions remain open.
+
+\needspace{4\baselineskip}
+\begin{openquestion}[Forward-diffraction cross-section ceilings above $200\,\mathrm{TeV}$]
+By Theorem~\ref{thm:tiers23}(2), pure protons stay viable at $10^{19.15}$ and $10^{19.71}\,\mathrm{eV}$ only if $\sigp \ge 621.6\,\mathrm{mb}$ and $\sigp \ge 641.0\,\mathrm{mb}$, respectively (marginal upper endpoint at $\rho_{\mathrm{atm}} = 0.05$). What is the tightest analytic S-matrix bound on $\sigp(\sqrt{s} = 300\,\mathrm{TeV})$ that follows from LHC TOTEM/ALFA $\sigma_{pp}^{\mathrm{tot}}$ and $\rho$-parameter data via Froissart--Martin bounds and Glauber--Gribov nuclear shadowing, without generator extrapolation?
+\end{openquestion}
+
+\needspace{4\baselineskip}
+\begin{openquestion}[Joint $(\Xmax, S_\mu, \theta)$ deconvolution under arbitrary $(\Delta X_{\mathrm{had}}, R_\mu)$]
+Theorem~\ref{thm:hybrid} gives exact invariance of the OLS-detrended hybrid $(\hat{X}_{\max}^*, \widehat{\ln S}_{38}^*)$ covariance and correlations under affine depth shifts in $\log_{10} E$ and power-law rescalings of the total surface signal. From the full two-dimensional AugerPrime pure-muon $(\Xmax, S_\mu)$ distribution, what is the sharpest convex bound on individual nuclear fractions $(w_p, w_{\mathrm{He}}, w_{\mathrm{N}}, w_{\mathrm{Si}}, w_{\mathrm{Fe}})$ profiled over nonlinear $\Delta X_{\mathrm{had}}(E)$ and $R_\mu(E)$?
+\end{openquestion}
+
+\needspace{4\baselineskip}
+\begin{openquestion}[Bin-integrated response-folded conic inversion and magnetic horizons]
+How much do the cascade box distances tighten if representative-energy bin approximations, linear FD-to-SD center interpolation, and piecewise neutrino limits are replaced by response-weighted bin integrals, IceCube's full energy and direction effective area, and magnetic diffusion horizons ($B \sim 0.1\text{--}10\,\mathrm{nG}$) around local sources?
+\end{openquestion}
+
+\needspace{4\baselineskip}
+\begin{conjecture}[Boundary concentration of fine-grained minimax observatory designs]
+In the four-channel benchmark, coordinate polishing put $100\%$ of the budget on the trans-GZK and neutrino boundary $(0.000, 0.000, 0.009, 0.991)$, and pure neutrino investment already gave $99.9\%$ of the gain. We conjecture that under realistic energy-binned cost models for AugerPrime, POEMMA, and IceCube-Gen2/GRAND, minimax allocations for arbitrary multi-mass transport put zero weight on sub-ankle ($E < 10^{18.5}\,\mathrm{eV}$) fluorescence bins and place all weight on the $0.3\text{--}3.0\,\mathrm{EeV}$ neutrino band and the $10^{19.3}\text{--}10^{19.9}\,\mathrm{eV}$ photodisintegration window.
+\end{conjecture}
+
+\appendix
+
+\section{Calibration Checks and Fault-Injection Controls}\label{app:calibration}
+
+We ran eight fault-injection and sensitivity tests to verify that the bounds in Sections~\ref{sec:results-airshower}--\ref{sec:results-cascade} come from the data rather than bugs.
+
+If observed widths $\sigma(\Xmax)$ are inflated above the pure-proton curves, $T_{\mathrm{var}}$ drops to zero and $w_p^{\max} = 1.00$ in every bin, while synthetic pure-proton counts run through the $41$-shift solver of Theorem~\ref{thm:hist-cone} match the $100$-trial randomized null (max $30.82$, zero exceedances above live $\Delta D_{\mathrm{bin}} \ge 371.65$). Any perturbation to the EPOS-LHC-R and Sibyll~2.3e $\langle \ln A \rangle$ tables shows up immediately in the calibration residual, whereas constant depth offsets leave fixed-energy variance bounds unchanged. Across the $1{,}235$ quality-cut hybrid events, randomly permuting $\Xmax$ removes the negative correlation and centers the paired bootstrap at zero, showing that the hybrid $\Xmax$ signal is not a binning artifact.
+
+Inside the cascade matrix, multiplying photodisintegration daughter yields by $1.15\times$ raises the energy budget from $0.996016$ to $1.115337 > 1.0$ and breaks conservation, whereas dropping the $\bfw_p^{\max}$ constraint returns the unconstrained spectrum ceilings ($97.7\text{--}97.9\%$ on unrescaled Open Data and $93.8\text{--}94.0\%$ under full-exposure tail scaling). Perturbing live Module~1 proton ceilings shifts the optimum from $D_{\mathrm{cone}} = 0.33461$ to $0.40326$, confirming that fluorescence bounds actively constrain the design, and an artificial HiGHS iteration cap confirms that the $L_\infty$ solver separates primal infeasibility from non-optimal termination and stops with an error status.
+
+Cold runs on separate machines agree across all four modules and stress-test quantiles to $< 10^{-6}$, dual-simplex and interior-point HiGHS solves match to $3.72 \times 10^{-8}$, and a GPU interior-point check on the SFR $m=3.4$ full-exposure tail case agrees exactly ($Z_{\mathrm{IPM}} = Z_{\mathrm{HiGHS}} = 4.843359$).
+
+\section*{Data and Code Availability}
+
+This study uses the public CC-BY-4.0 datasets from the Pierre Auger Collaboration: the Phase-I fluorescence release at \url{https://doi.org/10.5281/zenodo.18024023}~\cite{Aug26} and the Open Data release at \url{https://doi.org/10.5281/zenodo.10488964}~\cite{Aug24Data}. A companion replay archive, deposited with this paper on Zenodo, contains the analysis scripts, the verbatim public data tables, and the reference numerical outputs; it regenerates offline every number reported in Sections~\ref{sec:data}--\ref{sec:results-cascade} and Appendix~\ref{app:calibration}. The Lean source is cited in the footnote on the first page.
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{32}
+
+\bibitem{Aar21}
+M.~G.~Aartsen et al.\ (IceCube-Gen2 Collaboration), \emph{IceCube-Gen2: the window to the extreme Universe}, J.\ Phys.\ G \textbf{48} (2021), 060501, \doi{10.1088/1361-6471/abbd48}
+
+\bibitem{Ack15}
+M.~Ackermann et al.\ (Fermi-LAT Collaboration), \emph{The spectrum of isotropic diffuse gamma-ray emission between 100 MeV and 820 GeV}, Astrophys.\ J.\ \textbf{799} (2015), 86, \doi{10.1088/0004-637X/799/1/86}
+
+\bibitem{Alb22}
+J.~Albrecht et al., \emph{The Muon Puzzle in cosmic-ray induced air showers and its connection to the Large Hadron Collider}, Astrophys.\ Space Sci.\ \textbf{367} (2022), 27, \doi{10.1007/s10509-022-04054-5}
+
+\bibitem{Alv20}
+J.~\'Alvarez-Mu\~niz et al.\ (GRAND Collaboration), \emph{The Giant Radio Array for Neutrino Detection (GRAND): Science and design}, Sci.\ China Phys.\ Mech.\ Astron.\ \textbf{63} (2020), 219501, \doi{10.1007/s11433-018-9385-7}
+
+\bibitem{Bat22}
+R.~Alves Batista et al., \emph{CRPropa 3.2 -- an advanced framework for high-energy particle propagation in extragalactic and galactic spaces}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{09} (2022), 035, \doi{10.1088/1475-7516/2022/09/035}
+
+\bibitem{Ber24}
+C.~Berat, A.~Condorelli, O.~Deligny, F.~Montanet, and Z.~Torres, \emph{Floor of cosmogenic neutrino fluxes above $10^{17}$ eV}, Astrophys.\ J.\ \textbf{966} (2024), 186, \doi{10.3847/1538-4357/ad372a}
+
+\bibitem{BGG06}
+V.~Berezinsky, A.~Gazizov, and S.~Grigorieva, \emph{On astrophysical solution to ultrahigh energy cosmic rays}, Phys.\ Rev.\ D \textbf{74} (2006), 043005, \doi{10.1103/PhysRevD.74.043005}
+
+\bibitem{Ber82}
+R.~L.~Berger, \emph{Multiparameter hypothesis testing and acceptance sampling}, Technometrics \textbf{24} (1982), no.~4, 295--300, \doi{10.1080/00401706.1982.10487790}
+
+\bibitem{DeD13}
+M.~De Domenico, M.~Settimo, S.~Riggi, and E.~Bertin, \emph{Reinterpreting the development of extensive air showers initiated by nuclei and photons}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{07} (2013), 050, \doi{10.1088/1475-7516/2013/07/050}
+
+\bibitem{Dom11}
+A.~Dom\'inguez et al., \emph{Extragalactic background light inferred from AEGIS galaxy-SED-type fractions}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{410} (2011), 2556--2578, \doi{10.1111/j.1365-2966.2010.17631.x}
+
+\bibitem{Evo26}
+C.~Evoli, I.~Vaiman, S.~Petrera, and F.~Salamida, \emph{Updated air-shower $X_{\max}$ moment parametrizations for UHECR composition with latest hadronic interaction models}, Astropart.\ Phys.\ \textbf{179} (2026), 103239, \doi{10.1016/j.astropartphys.2026.103239}
+
+\bibitem{Gil12}
+R.~C.~Gilmore, R.~S.~Somerville, J.~R.~Primack, and A.~Dom\'inguez, \emph{Semi-analytic modelling of the extragalactic background light and consequences for extragalactic gamma-ray spectra}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{422} (2012), 3189--3207, \doi{10.1111/j.1365-2966.2012.20841.x}
+
+\bibitem{Gre66}
+K.~Greisen, \emph{End to the cosmic-ray spectrum?}, Phys.\ Rev.\ Lett.\ \textbf{16} (1966), 748--750, \doi{10.1103/PhysRevLett.16.748}
+
+\bibitem{Hei16}
+J.~Heinze, D.~Boncioli, M.~Bustamante, and W.~Winter, \emph{Cosmogenic neutrinos challenge the cosmic-ray proton dip model}, Astrophys.\ J.\ \textbf{825} (2016), 122, \doi{10.3847/0004-637X/825/2/122}
+
+\bibitem{Hei19}
+J.~Heinze, A.~Fedynitch, D.~Boncioli, and W.~Winter, \emph{A new view on Auger data and cosmogenic neutrinos in light of different nuclear disintegration and air-shower models}, Astrophys.\ J.\ \textbf{873} (2019), 88, \doi{10.3847/1538-4357/ab05ce}
+
+\bibitem{Ice25}
+IceCube Collaboration, \emph{Search for extremely-high-energy neutrinos and first constraints on the ultrahigh-energy cosmic-ray proton fraction with IceCube}, Phys.\ Rev.\ Lett.\ \textbf{135} (2025), 031001, \doi{10.1103/PhysRevLett.135.031001}
+
+\bibitem{NRC03}
+National Research Council, \emph{Connecting Quarks with the Cosmos: Eleven Science Questions for the New Century}, National Academies Press, Washington, DC, 2003, \doi{10.17226/10079}
+
+\bibitem{Oli21}
+A.~V.~Olinto et al.\ (POEMMA Collaboration), \emph{The POEMMA (Probe of Extreme Multi-Messenger Astrophysics) observatory}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{06} (2021), 007, \doi{10.1088/1475-7516/2021/06/007}
+
+\bibitem{Aug12}
+Pierre Auger Collaboration, \emph{Measurement of the proton-air cross section at $\sqrt{s} = 57$ TeV with the Pierre Auger Observatory}, Phys.\ Rev.\ Lett.\ \textbf{109} (2012), 062002, \doi{10.1103/PhysRevLett.109.062002}
+
+\bibitem{Aug14}
+Pierre Auger Collaboration, \emph{Depth of maximum of air-shower profiles at the Pierre Auger Observatory. I. Measurements at energies above $10^{17.8}$ eV}, Phys.\ Rev.\ D \textbf{90} (2014), 122005, \doi{10.1103/PhysRevD.90.122005}
+
+\bibitem{Aug16a}
+Pierre Auger Collaboration, \emph{The Pierre Auger Observatory Upgrade -- Preliminary Design Report}, \arxiv{1604.03637}
+
+\bibitem{Aug16b}
+Pierre Auger Collaboration, \emph{Evidence for a mixed mass composition at the ``ankle'' in the cosmic-ray spectrum}, Phys.\ Lett.\ B \textbf{762} (2016), 288--295, \doi{10.1016/j.physletb.2016.09.039}
+
+\bibitem{Aug17}
+Pierre Auger Collaboration, \emph{Combined fit of spectrum and composition data as measured by the Pierre Auger Observatory}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{04} (2017), 038, \doi{10.1088/1475-7516/2017/04/038}
+
+\bibitem{Aug20}
+Pierre Auger Collaboration, \emph{Measurement of the cosmic-ray energy spectrum above $2.5 \times 10^{18}$ eV using the Pierre Auger Observatory}, Phys.\ Rev.\ D \textbf{102} (2020), 062005, \doi{10.1103/PhysRevD.102.062005}
+
+\bibitem{Aug23}
+Pierre Auger Collaboration, \emph{Constraining the sources of ultra-high-energy cosmic rays across and above the ankle with the spectrum and composition data measured at the Pierre Auger Observatory}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{05} (2023), 024, \doi{10.1088/1475-7516/2023/05/024}
+
+\bibitem{Aug24}
+Pierre Auger Collaboration, \emph{Constraining models for the origin of ultra-high-energy cosmic rays with a novel combined analysis of arrival directions, spectrum, and composition data measured at the Pierre Auger Observatory}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{01} (2024), 022, \doi{10.1088/1475-7516/2024/01/022}
+
+\bibitem{Aug24Data}
+Pierre Auger Collaboration, \emph{Pierre Auger Observatory Open Data}, Zenodo dataset (2024), \doi{10.5281/zenodo.10488964}
+
+\bibitem{Aug26}
+Pierre Auger Collaboration, \emph{Depth of maximum of air-shower profiles above $10^{17.7}$ eV measured with the fluorescence detector of the Pierre Auger Observatory}, \arxiv{2605.12598}, companion Zenodo dataset \doi{10.5281/zenodo.18024023}
+
+\bibitem{Pod26}
+E.~Podlesnyi, F.~Oikonomou, D.~Ehlert, and M.~Unger, \emph{Ultra-high-energy cosmic rays require metal-rich sources}, \arxiv{2611.14038}
+
+\bibitem{Ung15}
+M.~Unger, G.~R.~Farrar, and L.~A.~Anchordoqui, \emph{Origin of the ankle in the ultrahigh energy cosmic ray spectrum, and of the extragalactic protons below it}, Phys.\ Rev.\ D \textbf{92} (2015), 123001, \doi{10.1103/PhysRevD.92.123001}
+
+\bibitem{Vic25}
+J.~V\'icha (for the Pierre Auger Collaboration), \emph{Overview of hadronic interaction studies at the Pierre Auger Observatory}, PoS(UHECR2024) \textbf{034} (2025), \doi{10.22323/1.484.0034}
+
+\bibitem{ZK66}
+G.~T.~Zatsepin and V.~A.~Kuzmin, \emph{Upper limit of the spectrum of cosmic rays}, JETP Lett.\ \textbf{4} (1966), 78.
+
+\end{thebibliography}
+
+\end{document}
