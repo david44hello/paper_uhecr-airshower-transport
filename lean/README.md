@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-The formalized main theorems are proved using only Lean's three standard axioms, with no external results assumed (scope exceptions listed below).
+The formalized main theorems use Lean's three standard axioms and take no theorem from the literature as a hypothesis. For the cross-section bound in Theorem 2.4(2), Lean assumes the comparison used in the paper's own proof. The pure-proton variance floor with `s_min = 0` must be at most the observed variance (`hv`), and Lean proves the probabilistic floor separately.
 
 | Check | What it tells the reader | Result |
 |---|---|---|
